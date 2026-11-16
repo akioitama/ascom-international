@@ -1,14 +1,13 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { ArrowRight, Search } from "lucide-react";
+import { Search } from "lucide-react";
 import { Chip } from "@/components/site/chip";
 import { InquiryBand } from "@/components/site/inquiry-band";
 import { PageHero } from "@/components/site/page-hero";
-import { Photo } from "@/components/site/photo";
-import { ProjectCard } from "@/components/site/project-card";
+import { ProjectRow } from "@/components/site/project-row";
 import { Reveal } from "@/components/site/reveal";
 import { getDivisions, getProjects } from "@/lib/content";
-import { cn, pad } from "@/lib/utils";
+import { pad } from "@/lib/utils";
 
 export const metadata: Metadata = {
   title: "Projects",
@@ -31,9 +30,17 @@ export default async function ProjectsPage({ searchParams }: { searchParams: Pro
   const all = getProjects();
   const divisions = getDivisions().filter((division) => all.some((project) => project.division?.slug === division.slug));
   const filtered = Boolean(params.q || params.division);
-  const [lead, ...rest] = projects;
   const photographs = all.reduce((total, project) => total + (project.images?.length ?? 0), 0);
   const clients = new Set(all.map((project) => project.client_name).filter(Boolean));
+
+  const rows = divisions
+    .map((division) => ({
+      division,
+      projects: projects.filter((project) => project.division?.slug === division.slug),
+    }))
+    .filter((row) => row.projects.length > 0);
+
+  const uncategorized = projects.filter((project) => !project.division?.slug);
 
   return (
     <>
@@ -45,7 +52,7 @@ export default async function ProjectsPage({ searchParams }: { searchParams: Pro
             Projects <span className="text-ink/50">across ASCOM&apos;s businesses.</span>
           </>
         }
-        text="Vehicles, equipment, branding and site work, each shown with its photographs."
+        text="Browse by business category. Vehicles, equipment, branding and site work, each shown with its photographs."
         crumbs={[{ href: "/", label: "Home" }, { label: "Projects" }]}
         facts={[
           { label: "Projects", value: pad(all.length) },
@@ -82,9 +89,9 @@ export default async function ProjectsPage({ searchParams }: { searchParams: Pro
           </div>
         </div>
 
-        <div className="shell py-14 lg:py-24">
+        <div className="py-12 lg:py-16">
           {filtered ? (
-            <div className="mb-12 flex flex-wrap items-center gap-x-6 gap-y-2 text-sm text-muted">
+            <div className="shell mb-10 flex flex-wrap items-center gap-x-6 gap-y-2 text-sm text-muted">
               <p>
                 <span className="font-medium text-ink">{projects.length}</span> {projects.length === 1 ? "project" : "projects"}
                 {params.q ? (
@@ -101,46 +108,31 @@ export default async function ProjectsPage({ searchParams }: { searchParams: Pro
           ) : null}
 
           {projects.length === 0 ? (
-            <div className="border border-dashed border-ink/20 bg-white px-8 py-16 text-center">
-              <p className="text-xl font-medium tracking-tight">No projects match that search.</p>
-              <p className="mt-2 text-sm text-muted">Try another word, or show all projects.</p>
+            <div className="shell">
+              <div className="border border-dashed border-ink/20 bg-white px-8 py-16 text-center">
+                <p className="text-xl font-medium tracking-tight">No projects match that search.</p>
+                <p className="mt-2 text-sm text-muted">Try another word, or show all projects.</p>
+              </div>
             </div>
-          ) : null}
-
-          {lead ? (
-            <Reveal>
-              <Link href={`/projects/${lead.slug}`} className="group grid gap-8 lg:grid-cols-12 lg:items-end lg:gap-6">
-                <div className="relative aspect-[16/10] overflow-hidden bg-mist lg:col-span-8">
-                  <Photo src={lead.cover_image} alt={lead.title} zoom priority sizes="(min-width: 1024px) 62vw, 100vw" className="absolute inset-0" />
-                </div>
-                <div className="lg:col-span-4 lg:pb-2 lg:pl-4">
-                  <p className="eyebrow flex flex-wrap gap-x-3 text-muted">
-                    <span className="text-blue">01</span>
-                    <span>{lead.division?.name}</span>
-                    {lead.client_name ? <span className="text-muted/70">/ {lead.client_name}</span> : null}
-                  </p>
-                  <h2 className="mt-5 text-headline font-medium transition-colors duration-300 group-hover:text-blue">{lead.title}</h2>
-                  <p className="mt-5 text-lead text-muted">{lead.summary}</p>
-                  <span className="mt-8 inline-flex items-center gap-3 border-b border-ink/25 pb-1 text-sm font-medium transition-colors group-hover:border-ink">
-                    View Project
-                    <ArrowRight className="h-4 w-4 transition-transform duration-500 ease-out-expo group-hover:translate-x-1" strokeWidth={1.75} aria-hidden />
-                  </span>
-                </div>
-              </Link>
-            </Reveal>
-          ) : null}
-
-          {rest.length > 0 ? (
-            <div className="mt-20 grid gap-x-6 gap-y-16 md:grid-cols-2 md:pb-28 lg:mt-28 lg:gap-x-10">
-              {rest.map((project, index) => (
-                <Reveal key={project.slug} delay={(index % 2) * 0.08}>
-                  <div className={cn(index % 2 === 1 && "md:translate-y-28")}>
-                    <ProjectCard project={project} index={pad(index + 2)} ratio="aspect-[4/3]" sizes="(min-width: 768px) 45vw, 100vw" />
-                  </div>
+          ) : (
+            <div className="flex flex-col gap-12 lg:gap-16">
+              {rows.map((row, index) => (
+                <Reveal key={row.division.slug} delay={Math.min(index, 3) * 0.05}>
+                  <ProjectRow
+                    index={pad(index + 1)}
+                    title={row.division.name}
+                    projects={row.projects}
+                    href={`/businesses/${row.division.slug}`}
+                  />
                 </Reveal>
               ))}
+              {uncategorized.length > 0 ? (
+                <Reveal delay={0.1}>
+                  <ProjectRow index={pad(rows.length + 1)} title="Other Projects" projects={uncategorized} />
+                </Reveal>
+              ) : null}
             </div>
-          ) : null}
+          )}
         </div>
       </section>
 
