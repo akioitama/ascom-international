@@ -78,11 +78,11 @@ export default async function ProjectPage({ params }: { params: Promise<Params> 
 
       {images.length > 0 ? (
         <section className="border-t border-line bg-white">
-          <div className="shell py-24 lg:py-32">
+          <div className="shell py-16 lg:py-24">
             <Reveal>
               <SectionHeading index="02" label="Gallery" title={`${pad(images.length)} photographs`} intro="Select a photograph to view it full screen." />
             </Reveal>
-            <div className="mt-16 lg:mt-20">
+            <div className="mt-10 lg:mt-12">
               <Gallery images={images} title={project.title} />
             </div>
           </div>

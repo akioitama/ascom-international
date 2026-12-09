@@ -60,7 +60,7 @@ function reasonIcon(title: string): LucideIcon {
 }
 
 export default function HomePage() {
-  const { profile, settings, values, divisions, highlights, industries, organizations, statistics } = getHome();
+  const { profile, settings, values, divisions, highlights, organizations, statistics } = getHome();
   const byOrder = (a: { sort_order?: number }, b: { sort_order?: number }) => (a.sort_order ?? 0) - (b.sort_order ?? 0);
   const reasons = highlights.filter((item) => item.group_key === "why").sort(byOrder);
   const clients = organizations.filter((item) => item.kind === "client");
@@ -168,7 +168,7 @@ export default function HomePage() {
       ) : null}
 
       <section className="bg-paper">
-        <div className="shell py-16 lg:py-20">
+        <div className="shell py-12 lg:py-16">
           <div className="grid gap-8 lg:grid-cols-12 lg:gap-6">
             <Reveal className="lg:col-span-6">
               <p className="eyebrow flex items-center gap-3 text-muted">
@@ -192,31 +192,32 @@ export default function HomePage() {
           </div>
 
           {reasons.length > 0 ? (
-            <Reveal className="mt-12 lg:mt-14">
+            <Reveal className="mt-10 lg:mt-12">
               <h3 className="eyebrow text-ink">Why work with ASCOM</h3>
-              <ul className="mt-4 grid grid-cols-2 gap-x-5 sm:gap-x-8 lg:grid-cols-3">
-                {reasons.map((item) => {
+              <ol className="mt-4 grid gap-px border border-ink/15 bg-ink/15 sm:grid-cols-2 lg:grid-cols-3 2xl:grid-cols-6">
+                {reasons.map((item, index) => {
                   const Icon = reasonIcon(item.title);
                   return (
-                    <li key={item.id} className="flex flex-col gap-3 border-t border-ink/15 py-4 sm:flex-row sm:gap-4 sm:py-5">
-                      <span className="grid h-9 w-9 shrink-0 place-items-center bg-white text-blue">
-                        <Icon className="h-4 w-4" strokeWidth={1.5} aria-hidden />
-                      </span>
-                      <div>
-                        <h4 className="text-[0.95rem] font-medium leading-snug tracking-tight sm:text-[1.02rem]">{item.title}</h4>
-                        <p className="mt-1 hidden text-sm leading-6 text-muted sm:block">{item.summary}</p>
+                    <li key={item.id} className="flex flex-col bg-paper p-5 transition-colors duration-500 hover:bg-white">
+                      <div className="flex items-center justify-between gap-3">
+                        <span className="grid h-9 w-9 place-items-center border border-ink/15 text-blue">
+                          <Icon className="h-4 w-4" strokeWidth={1.5} aria-hidden />
+                        </span>
+                        <span className="eyebrow text-muted">{pad(index + 1)}</span>
                       </div>
+                      <h4 className="mt-4 text-base font-medium leading-snug tracking-tight">{item.title}</h4>
+                      <p className="mt-2 text-sm leading-6 text-muted">{item.summary}</p>
                     </li>
                   );
                 })}
-              </ul>
+              </ol>
             </Reveal>
           ) : null}
         </div>
       </section>
 
       <section className="bg-navy text-white">
-        <div className="shell py-16 lg:py-20">
+        <div className="shell py-12 lg:py-16">
           <DivisionIndex
             header={
               <Reveal>
@@ -248,7 +249,7 @@ export default function HomePage() {
       </section>
 
       <section className="bg-paper">
-        <div className="shell py-16 lg:py-20">
+        <div className="shell py-12 lg:py-16">
           <Reveal>
             <SectionHeading
               index="03"
@@ -263,25 +264,7 @@ export default function HomePage() {
             />
           </Reveal>
 
-          <Reveal className="mt-10 lg:mt-12">
-            <ul className="flex flex-col gap-y-2 border-t border-ink/15 pt-8 text-[clamp(1.2rem,0.7rem+1.4vw,2.1rem)] font-medium leading-[1.15] tracking-[-0.035em] sm:flex-row sm:flex-wrap sm:items-baseline sm:gap-x-3.5 lg:pt-10">
-              {industries.map((industry, index) => (
-                <li key={industry.slug} className="flex items-baseline gap-3.5">
-                  <Link href={`/industries/${industry.slug}`} className="group inline-flex items-baseline gap-2 text-ink transition-colors duration-300 hover:text-blue">
-                    <span className="eyebrow translate-y-[-1.1em] text-[0.625rem] text-muted transition-colors group-hover:text-blue">{pad(index + 1)}</span>
-                    <span className="link-underline">{industry.name}</span>
-                  </Link>
-                  {index < industries.length - 1 ? (
-                    <span aria-hidden className="text-ink/15 max-sm:hidden">
-                      /
-                    </span>
-                  ) : null}
-                </li>
-              ))}
-            </ul>
-          </Reveal>
-
-          <div className="mt-12 grid gap-5 lg:mt-14 lg:grid-cols-12">
+          <div className="mt-10 grid gap-5 lg:mt-12 lg:grid-cols-12">
             <div className="lg:col-span-3">
               <h3 className="eyebrow text-ink">Registrations</h3>
               <p className="mt-2 text-sm text-muted">{registrations.length} registration bodies</p>
@@ -299,7 +282,7 @@ export default function HomePage() {
       </section>
 
       <section className="bg-white">
-        <div className="shell py-16 lg:py-20">
+        <div className="shell py-12 lg:py-16">
           <Reveal>
             <SectionHeading
               index="04"
@@ -316,15 +299,15 @@ export default function HomePage() {
               {values.map((value, index) => {
                 const Icon = valueIcons[value.icon_key] ?? ShieldCheck;
                 return (
-                  <li key={value.id} className="flex flex-col bg-white p-5 transition-colors duration-500 hover:bg-paper lg:p-6">
+                  <li key={value.id} className="flex flex-col bg-white p-5 transition-colors duration-500 hover:bg-paper">
                     <div className="flex items-center justify-between gap-3">
                       <span className="grid h-9 w-9 place-items-center border border-ink/15 text-blue">
                         <Icon className="h-4 w-4" strokeWidth={1.5} aria-hidden />
                       </span>
                       <span className="eyebrow text-muted">{pad(index + 1)}</span>
                     </div>
-                    <h3 className="mt-8 text-lg font-medium leading-snug tracking-tight lg:mt-10">{value.title}</h3>
-                    <p className="mt-2.5 text-sm leading-6 text-muted">{value.description}</p>
+                    <h3 className="mt-4 text-base font-medium leading-snug tracking-tight">{value.title}</h3>
+                    <p className="mt-2 text-sm leading-6 text-muted">{value.description}</p>
                   </li>
                 );
               })}

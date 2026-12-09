@@ -10,9 +10,9 @@
     "country": "Pakistan",
     "head_office_address": "Building # 333-B, Airline Society, Lahore, Punjab, Pakistan.",
     "factory_address": "Plot # 742, 743, Sundar Industrial Estate, Wara Siddhu, Lahore, Punjab, Pakistan.",
-    "phone_primary": "+92 42 35189033",
-    "phone_mobile": "+92 323 8994888",
-    "phone_secondary": "+92 423 518 9595",
+    "phone_primary": "+92-42-35189595",
+    "phone_mobile": "",
+    "phone_secondary": null,
     "email_primary": "info@ascomintl.com",
     "email_careers": "hr@ascomintl.com",
     "hours_weekday": "Monday to Saturday, 09:00 AM to 05:00 PM",
@@ -870,7 +870,7 @@
       "name": "Vehicle painting and branding",
       "summary": "Body paint and branding for operational vehicles.",
       "description": "Projects include RWMC operational vehicles and Wildlife Rangers vehicles for the Wildlife and Parks Department.",
-      "hero_image": "/media/projects/wildlife-vehicle-branding/01.jpg",
+      "hero_image": "/media/projects/wildlife-vehicle-branding/01-v2.jpg",
       "hero_caption": "Project photograph.",
       "hero_is_company_photo": true,
       "verification_note": null,
@@ -2202,7 +2202,208 @@
         {
           "id": "wildlife-vehicle-branding-4",
           "url": "/media/projects/wildlife-vehicle-branding/04.jpg",
-          "alt": "Further view of the Wildlife Rangers vehicles.",
+          "alt": "Wildlife Rangers side view.",
+          "is_company_photo": true
+        },
+        {
+          "id": "wildlife-vehicle-branding-5",
+          "url": "/media/projects/wildlife-vehicle-branding/05.jpg",
+          "alt": "Wildlife Rangers vehicle rear branding.",
+          "is_company_photo": true
+        },
+        {
+          "id": "wildlife-vehicle-branding-6",
+          "url": "/media/projects/wildlife-vehicle-branding/06.jpg",
+          "alt": "Wildlife Rangers vehicle parked at the facility.",
+          "is_company_photo": true
+        }
+      ]
+    },
+    {
+      "id": "7d-cinema",
+      "slug": "7d-cinema",
+      "title": "7D Cinema",
+      "summary": "FL iron frame with flex install, and 3D golden lettering with wooden work and grass installation.",
+      "description": "7D Cinema signage and installation for Wildlife and Parks Department, including FL iron frame with flex install, 3D golden lettering, wooden work and grass installation.",
+      "client_name": "Wildlife and Parks Department",
+      "location": null,
+      "cover_image": "/media/projects/7d-cinema/01.jpg",
+      "is_featured": true,
+      "is_active": true,
+      "sort_order": 10,
+      "seo_title": "7D Cinema",
+      "seo_description": "ASCOM 7D Cinema project: FL iron frame with flex install, 3D golden lettering, wooden work and grass installation.",
+      "division_slug": "creative-solutions",
+      "division": {
+        "id": "creative-solutions",
+        "slug": "creative-solutions",
+        "name": "Creative Solutions"
+      },
+      "images": [
+        {
+          "id": "7d-cinema-1",
+          "url": "/media/projects/7d-cinema/01-ascom.jpg",
+          "alt": "7D Cinema outdoor flex sign with 3D golden lettering at a wildlife park.",
+          "is_company_photo": true
+        },
+        {
+          "id": "7d-cinema-2",
+          "url": "/media/projects/7d-cinema/02-ascom.jpg",
+          "alt": "7D Cinema roadside flex installation on an iron frame.",
+          "is_company_photo": true
+        },
+        {
+          "id": "7d-cinema-3",
+          "url": "/media/projects/7d-cinema/03-ascom.jpg",
+          "alt": "7D Cinema branded backdrop wall with Wildlife and Parks Department logos.",
+          "is_company_photo": true
+        },
+        {
+          "id": "7d-cinema-4",
+          "url": "/media/projects/7d-cinema/04-ascom.jpg",
+          "alt": "Lahore Safari 7D Cinema outdoor signage with leopard artwork.",
+          "is_company_photo": true
+        },
+        {
+          "id": "7d-cinema-5-hallway",
+          "url": "/media/projects/7d-cinema/05-hallway-ascom.jpg",
+          "alt": "Hallway posters for Punjab Wildlife 7D movie experiences, including Adventures of Fateh.",
+          "is_company_photo": true
+        }
+      ]
+    },
+    {
+      "id": "wildlife-hospital-safari-zoo-branding",
+      "slug": "wildlife-hospital-safari-zoo-branding",
+      "title": "Wildlife Hospital Safari Zoo branding",
+      "summary": "Identity signage, wayfinding and enclosure signs for Wildlife Hospital at Safari Zoo.",
+      "description": "Branding and signage for Wildlife Hospital, Safari Zoo, for the Directorate General of Wildlife & Parks. The work includes the outdoor hospital identity sign, wall emblem, enclosure signs, interior wayfinding and examination-room plates.",
+      "client_name": "Wildlife and Parks Department",
+      "location": "Safari Zoo, Lahore",
+      "cover_image": "/media/projects/wildlife-hospital-safari-zoo-branding/01.jpg",
+      "is_featured": true,
+      "is_active": true,
+      "sort_order": 11,
+      "seo_title": "Wildlife Hospital Safari Zoo branding",
+      "seo_description": "Signage and branding for Wildlife Hospital at Safari Zoo, by ASCOM International.",
+      "division_slug": "creative-solutions",
+      "division": {
+        "id": "creative-solutions",
+        "slug": "creative-solutions",
+        "name": "Creative Solutions"
+      },
+      "images": [
+        {
+          "id": "wildlife-hospital-safari-zoo-branding-1",
+          "url": "/media/projects/wildlife-hospital-safari-zoo-branding/01.jpg",
+          "alt": "Outdoor Wildlife Hospital Safari Zoo identity sign on a planted verge.",
+          "is_company_photo": true
+        },
+        {
+          "id": "wildlife-hospital-safari-zoo-branding-2",
+          "url": "/media/projects/wildlife-hospital-safari-zoo-branding/02.jpg",
+          "alt": "Circular Wildlife Hospital Safari Zoo emblem mounted on a stone wall.",
+          "is_company_photo": true
+        },
+        {
+          "id": "wildlife-hospital-safari-zoo-branding-3",
+          "url": "/media/projects/wildlife-hospital-safari-zoo-branding/03.jpg",
+          "alt": "Ungulates Care Houses sign on a green mesh fence.",
+          "is_company_photo": true
+        },
+        {
+          "id": "wildlife-hospital-safari-zoo-branding-4",
+          "url": "/media/projects/wildlife-hospital-safari-zoo-branding/04.jpg",
+          "alt": "Cage 05 sign for Wildlife Hospital Safari Zoo on a chain-link gate.",
+          "is_company_photo": true
+        },
+        {
+          "id": "wildlife-hospital-safari-zoo-branding-5",
+          "url": "/media/projects/wildlife-hospital-safari-zoo-branding/05.jpg",
+          "alt": "Hospital corridor with hanging wayfinding signs for lab, pharmacy, examination, theatre and radiology.",
+          "is_company_photo": true
+        },
+        {
+          "id": "wildlife-hospital-safari-zoo-branding-6",
+          "url": "/media/projects/wildlife-hospital-safari-zoo-branding/06.jpg",
+          "alt": "Examination Room 1 door plate beside a wooden door.",
+          "is_company_photo": true
+        },
+        {
+          "id": "wildlife-hospital-safari-zoo-branding-7",
+          "url": "/media/projects/wildlife-hospital-safari-zoo-branding/07.jpg",
+          "alt": "Night-time Safari Hospital Lahore directional sign.",
+          "is_company_photo": true
+        }
+      ]
+    },
+    {
+      "id": "seed-corporation",
+      "slug": "seed-corporation",
+      "title": "Seed Corporation",
+      "summary": "Signage, wayfinding and facility branding for Punjab Seed Corporation.",
+      "description": "ASCOM provided signage and advertising work for Punjab Seed Corporation’s seed processing facilities. The project includes the main corporation sign, building and store hall identification, directional wayfinding, office complex branding and machine hall signage.",
+      "client_name": "Punjab Seed Corporation",
+      "location": "Bhalwal",
+      "cover_image": "/media/projects/seed-corporation/02.jpg",
+      "is_featured": true,
+      "is_active": true,
+      "sort_order": 12,
+      "seo_title": "Seed Corporation signage",
+      "seo_description": "Signage, wayfinding and facility branding for Punjab Seed Corporation by ASCOM International.",
+      "division_slug": "creative-solutions",
+      "division": {
+        "id": "creative-solutions",
+        "slug": "creative-solutions",
+        "name": "Creative Solutions"
+      },
+      "images": [
+        {
+          "id": "seed-corporation-1",
+          "url": "/media/projects/seed-corporation/01.jpg",
+          "alt": "Seed processing facility entrance and exterior wall.",
+          "is_company_photo": true
+        },
+        {
+          "id": "seed-corporation-2",
+          "url": "/media/projects/seed-corporation/02.jpg",
+          "alt": "Punjab Seed Corporation Seed Processing Unit Bhalwal sign.",
+          "is_company_photo": true
+        },
+        {
+          "id": "seed-corporation-3",
+          "url": "/media/projects/seed-corporation/03.jpg",
+          "alt": "Store hall building identification sign.",
+          "is_company_photo": true
+        },
+        {
+          "id": "seed-corporation-4",
+          "url": "/media/projects/seed-corporation/04.jpg",
+          "alt": "Directional sign structure at the Seed Corporation facility.",
+          "is_company_photo": true
+        },
+        {
+          "id": "seed-corporation-5",
+          "url": "/media/projects/seed-corporation/05.jpg",
+          "alt": "Seed processing facility directional signs for store halls, machine hall, LT room and guest house.",
+          "is_company_photo": true
+        },
+        {
+          "id": "seed-corporation-6",
+          "url": "/media/projects/seed-corporation/06.jpg",
+          "alt": "Office Complex sign above the facility entrance.",
+          "is_company_photo": true
+        },
+        {
+          "id": "seed-corporation-7",
+          "url": "/media/projects/seed-corporation/07.jpg",
+          "alt": "Machine hall exterior under construction with facility lettering.",
+          "is_company_photo": true
+        },
+        {
+          "id": "seed-corporation-8",
+          "url": "/media/projects/seed-corporation/08.jpg",
+          "alt": "Store hall building with painted identification lettering.",
           "is_company_photo": true
         }
       ]
@@ -2287,7 +2488,7 @@
       "name": "Commercial organisations",
       "summary": "Signage, retail branding, packaging and giveaways.",
       "body": "Creative Solutions serves commercial organisations with trade marketing, petroleum retail identity, shop renovation, packaging and corporate gifts. Clients include Mezan, HBL, UMT, the University of the Punjab and Zameen.",
-      "image": "/media/projects/wildlife-vehicle-branding/02.jpg",
+      "image": "/media/projects/wildlife-vehicle-branding/02-v2.jpg",
       "image_caption": "Vehicle painting and branding for Wildlife Rangers.",
       "image_is_company_photo": true,
       "sort_order": 7,

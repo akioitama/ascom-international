@@ -87,7 +87,7 @@ export function Header({
         <div className={cn("h-9 border-b text-white/70 transition-colors duration-500", solid ? "border-transparent bg-midnight" : "border-white/10 bg-transparent")}>
           <div className="shell flex h-full items-center justify-between gap-4 text-[0.75rem] tracking-wide">
             <div className="flex items-center gap-5">
-              <a href={`tel:${phone.replace(/\s/g, "")}`} aria-label={`Call ${phone}`} className="inline-flex items-center gap-2 transition-colors hover:text-white">
+              <a href={`tel:${phone.replace(/[^\d+]/g, "")}`} aria-label={`Call ${phone}`} className="inline-flex items-center gap-2 transition-colors hover:text-white">
                 <Phone className="h-3.5 w-3.5" strokeWidth={1.75} aria-hidden />
                 <span className="hidden sm:inline">{phone}</span>
               </a>
@@ -216,17 +216,12 @@ export function Header({
           </nav>
 
           <div className="flex items-center gap-2">
-            <Link
-              href="/contact"
-              onClick={close}
-              className={cn(
-                "group/cta hidden h-11 items-center gap-3 px-5 text-[0.8125rem] font-medium transition-colors duration-300 sm:inline-flex",
-                solid ? "bg-navy text-white hover:bg-blue" : "bg-white text-ink hover:bg-paper",
-              )}
-            >
-              Request an Inquiry
-              <ArrowRight className="h-4 w-4 transition-transform duration-500 ease-out-expo group-hover/cta:translate-x-1" strokeWidth={1.75} aria-hidden />
-            </Link>
+            {/* eslint-disable-next-line @next/next/no-img-element */}
+            <img
+              src="/media/brand/partnering-in-pakistan.png"
+              alt="Partnering in Pakistan's Rise and Progress"
+              className="h-8 w-auto shrink-0 sm:h-9 lg:h-11"
+            />
             <button
               type="button"
               className="-mr-2 grid h-11 w-11 place-items-center lg:hidden"
@@ -268,17 +263,13 @@ export function Header({
               </ul>
               <div className="mt-auto grid gap-5 pt-10">
                 <div className="grid gap-1 text-sm text-muted">
-                  <a href={`tel:${phone.replace(/\s/g, "")}`} className="text-ink">
+                  <a href={`tel:${phone.replace(/[^\d+]/g, "")}`} className="text-ink">
                     {phone}
                   </a>
                   <a href={`mailto:${email}`} className="text-ink">
                     {email}
                   </a>
                 </div>
-                <Link href="/contact" onClick={close} className="inline-flex h-12 items-center justify-between bg-navy px-5 text-sm font-medium text-white">
-                  Request an Inquiry
-                  <ArrowRight className="h-4 w-4" strokeWidth={1.75} aria-hidden />
-                </Link>
               </div>
             </nav>
           </div>

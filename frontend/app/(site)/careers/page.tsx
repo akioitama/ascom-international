@@ -82,7 +82,7 @@ export default function CareersPage() {
                   <Button href={`mailto:${profile.email_careers}`} size="lg">
                     {profile.email_careers}
                   </Button>
-                  <Button href={`tel:${profile.phone_primary.replace(/\s/g, "")}`} variant="line" size="lg" arrow={false}>
+                  <Button href={`tel:${profile.phone_primary.replace(/[^\d+]/g, "")}`} variant="line" size="lg" arrow={false}>
                     {profile.phone_primary}
                   </Button>
                 </div>

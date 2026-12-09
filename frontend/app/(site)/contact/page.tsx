@@ -19,9 +19,8 @@ export default async function ContactPage({ searchParams }: { searchParams: Prom
   const officeMap = company.map_office_url || `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(company.head_office_address)}`;
   const factoryMap = `https://www.openstreetmap.org/?mlat=${lat}&mlon=${lng}#map=15/${lat}/${lng}`;
   const lines = [
-    { label: "Office", value: company.phone_primary, href: `tel:${company.phone_primary.replace(/\s/g, "")}` },
-    { label: "Mobile", value: company.phone_mobile, href: `tel:${company.phone_mobile.replace(/\s/g, "")}` },
-    ...(company.phone_secondary ? [{ label: "Office 2", value: company.phone_secondary, href: `tel:${company.phone_secondary.replace(/\s/g, "")}` }] : []),
+    { label: "Office", value: company.phone_primary, href: `tel:${company.phone_primary.replace(/[^\d+]/g, "")}` },
+    ...(company.phone_secondary ? [{ label: "Office 2", value: company.phone_secondary, href: `tel:${company.phone_secondary.replace(/[^\d+]/g, "")}` }] : []),
     { label: "Email", value: company.email_primary, href: `mailto:${company.email_primary}` },
     { label: "Careers", value: company.email_careers, href: `mailto:${company.email_careers}` },
   ];

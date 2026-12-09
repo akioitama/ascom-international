@@ -4,11 +4,9 @@ import { ArrowLeft, ArrowRight, Maximize2, X } from "lucide-react";
 import Image from "next/image";
 import { useCallback, useEffect, useState } from "react";
 import { Photo } from "@/components/site/photo";
-import { cn, mediaUrl, pad } from "@/lib/utils";
+import { mediaUrl, pad } from "@/lib/utils";
 
 type Item = { id: string; url: string; alt: string; is_company_photo: boolean };
-
-const layouts = ["sm:col-span-2 aspect-[16/9]", "aspect-[4/3]", "aspect-[4/3]", "aspect-[4/3]", "aspect-[4/3]"];
 
 export function Gallery({ images, title }: { images: Item[]; title: string }) {
   const [open, setOpen] = useState<number | null>(null);
@@ -38,29 +36,37 @@ export function Gallery({ images, title }: { images: Item[]; title: string }) {
     };
   }, [open, step]);
 
-  const lastAlone = count > 1 && (count - 1) % 2 === 1;
   const current = open === null ? null : images[open];
 
   return (
     <>
-      <ul className="grid gap-3 sm:grid-cols-2 lg:gap-4">
-        {images.map((image, index) => {
-          const last = index === count - 1 && lastAlone;
-          return (
-            <li key={image.id} className={cn(layouts[index] ?? "aspect-[4/3]", last && "sm:col-span-2 sm:aspect-[16/9]")}>
-              <button type="button" onClick={() => setOpen(index)} className="group relative block h-full w-full overflow-hidden text-left" aria-label={`Open photograph ${index + 1} of ${count}`}>
-                <Photo src={image.url} alt={image.alt} company={image.is_company_photo} zoom sizes={index === 0 || last ? "(min-width: 1024px) 80vw, 100vw" : "(min-width: 1024px) 40vw, 100vw"} className="absolute inset-0" />
-                <span className="pointer-events-none absolute inset-0 bg-navy/0 transition-colors duration-500 group-hover:bg-navy/20" />
-                <span className="eyebrow absolute left-4 top-4 bg-white/90 px-2 py-1 text-ink">
-                  {pad(index + 1)} / {pad(count)}
-                </span>
-                <span className="absolute bottom-4 right-4 grid h-10 w-10 place-items-center bg-white text-ink opacity-0 transition-opacity duration-300 group-hover:opacity-100">
-                  <Maximize2 className="h-4 w-4" strokeWidth={1.5} aria-hidden />
-                </span>
-              </button>
-            </li>
-          );
-        })}
+      <ul className="mx-auto flex max-w-3xl flex-wrap justify-center gap-3 sm:gap-4">
+        {images.map((image, index) => (
+          <li key={image.id} className="relative w-[calc(50%-0.375rem)] aspect-[4/3] sm:w-[calc(33.333%-0.7rem)] sm:aspect-[5/4]">
+            <button
+              type="button"
+              onClick={() => setOpen(index)}
+              className="group absolute inset-0 overflow-hidden bg-mist text-left ring-1 ring-inset ring-ink/[0.07] transition-[box-shadow,transform] duration-500 ease-out-expo hover:-translate-y-0.5 hover:shadow-[0_20px_44px_-28px_rgba(15,26,35,0.5)]"
+              aria-label={`Open photograph ${index + 1} of ${count}`}
+            >
+              <Photo
+                src={image.url}
+                alt={image.alt}
+                company={image.is_company_photo}
+                zoom
+                sizes="(min-width: 640px) 220px, 45vw"
+                className="absolute inset-0"
+              />
+              <span className="pointer-events-none absolute inset-0 bg-gradient-to-t from-navy/40 via-navy/0 to-transparent opacity-0 transition-opacity duration-500 group-hover:opacity-100" />
+              <span className="eyebrow absolute left-2.5 top-2.5 bg-white/92 px-1.5 py-0.5 text-[0.6rem] tracking-[0.12em] text-ink backdrop-blur-sm sm:left-3 sm:top-3 sm:px-2 sm:py-1 sm:text-[0.625rem]">
+                {pad(index + 1)} / {pad(count)}
+              </span>
+              <span className="absolute bottom-2.5 right-2.5 grid h-8 w-8 translate-y-1 place-items-center bg-white text-ink opacity-0 transition-[opacity,transform] duration-500 ease-out-expo group-hover:translate-y-0 group-hover:opacity-100 sm:bottom-3 sm:right-3 sm:h-9 sm:w-9">
+                <Maximize2 className="h-3.5 w-3.5" strokeWidth={1.5} aria-hidden />
+              </span>
+            </button>
+          </li>
+        ))}
       </ul>
 
       {current && open !== null ? (

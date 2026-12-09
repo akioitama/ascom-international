@@ -170,7 +170,7 @@ export default async function ProductPage({ params }: { params: Promise<Params> 
               <Button href={`/contact?category=${encodeURIComponent(product.division?.name || "Products")}&subject=${encodeURIComponent(product.name)}`} size="lg">
                 Inquire about this product
               </Button>
-              <Button href={`tel:${profile.phone_primary.replace(/\s/g, "")}`} variant="line" size="lg" arrow={false}>
+              <Button href={`tel:${profile.phone_primary.replace(/[^\d+]/g, "")}`} variant="line" size="lg" arrow={false}>
                 {profile.phone_primary}
               </Button>
             </div>

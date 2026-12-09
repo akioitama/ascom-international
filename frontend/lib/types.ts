@@ -12,7 +12,7 @@ export type Company = {
   head_office_address: string;
   factory_address: string;
   phone_primary: string;
-  phone_mobile: string;
+  phone_mobile: string | null;
   phone_secondary: string | null;
   email_primary: string;
   email_careers: string;
