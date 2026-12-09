@@ -184,12 +184,12 @@ export default function HomePage() {
                     {paragraph}
                   </p>
                 ))}
-                <div className="mt-3 flex flex-col gap-4 sm:flex-row sm:items-start sm:gap-6">
-                  <Button href="/about" variant="line" className="shrink-0 self-start sm:order-first">
+                <div className="mt-3 flex flex-col gap-4 sm:flex-row sm:items-center sm:gap-6">
+                  <Button href="/about" variant="line" className="shrink-0 self-start sm:order-first sm:self-center">
                     Read More
                   </Button>
                   {intro.slice(1).map((paragraph) => (
-                    <p key={paragraph.slice(0, 40)} className="max-w-[52ch] text-[0.9375rem] leading-[1.6] text-muted">
+                    <p key={paragraph.slice(0, 40)} className="max-w-[52ch] text-[0.9375rem] leading-[1.6] text-muted sm:translate-y-1">
                       {paragraph}
                     </p>
                   ))}
