@@ -77,7 +77,7 @@ export default function HomePage() {
   const intro = paragraphs(settings.intro_body);
   return (
     <>
-      <section className="relative isolate flex min-h-[100svh] flex-col overflow-hidden bg-navy text-white lg:min-h-[max(720px,100svh)]">
+      <section className="relative isolate flex min-h-[88svh] flex-col overflow-hidden bg-navy text-white lg:min-h-[max(660px,88svh)]">
         <Photo
           src="/media/brand/hero-journey.jpg"
           alt="Freight trucks on a lit highway beneath overhead sign panels. Homepage visual for trade and safer journeys, not one ASCOM project."
@@ -91,19 +91,19 @@ export default function HomePage() {
         <div className="absolute inset-0 -z-10 bg-gradient-to-r from-navy/95 via-navy/60 to-navy/0" />
         <div className="absolute inset-0 -z-10 bg-gradient-to-t from-navy via-navy/0 to-navy/60" />
 
-        <div className="shell flex flex-1 flex-col justify-end pb-12 pt-[132px] lg:pb-16 lg:pt-[152px]">
-          <div className="grid items-end gap-10 lg:grid-cols-12 lg:gap-6">
+        <div className="shell flex flex-1 flex-col justify-end pb-10 pt-[120px] lg:pb-12 lg:pt-[140px]">
+          <div className="grid items-end gap-8 lg:grid-cols-12 lg:gap-6">
             <div className="lg:col-span-9 xl:col-span-8">
               <p className="eyebrow flex animate-rise items-center gap-3 text-white/70">
                 <span className="inline-block h-px w-10 bg-bright" />
                 {settings.hero_kicker}
               </p>
-              <h1 className="mt-6 animate-rise text-display font-medium [animation-delay:120ms]">
+              <h1 className="mt-5 animate-rise text-display font-medium [animation-delay:120ms]">
                 <span className="block">{titleLead}</span>
                 {titleRest ? <span className="block text-white/55">{titleRest}</span> : null}
               </h1>
-              <p className="mt-6 max-w-xl animate-rise text-lead text-white/75 [animation-delay:240ms]">{settings.hero_text}</p>
-              <div className="mt-9 flex animate-rise flex-wrap gap-3 [animation-delay:360ms]">
+              <p className="mt-5 max-w-xl animate-rise text-lead text-white/75 [animation-delay:240ms]">{settings.hero_text}</p>
+              <div className="mt-7 flex animate-rise flex-wrap gap-3 [animation-delay:360ms]">
                 <Button href="/businesses" variant="light" size="lg">
                   Explore Our Capabilities
                 </Button>
@@ -135,7 +135,7 @@ export default function HomePage() {
               <li key={division.slug} className={cn("shrink-0 lg:min-w-0", index > 0 && "border-l border-white/10")}>
                 <Link
                   href={`/businesses/${division.slug}`}
-                  className={cn("group flex h-full w-44 flex-col gap-2 py-4 transition-colors hover:bg-white/[0.04] lg:w-auto", index === 0 ? "pr-4" : "px-4")}
+                  className={cn("group flex h-full w-44 flex-col gap-1.5 py-3 transition-colors hover:bg-white/[0.04] lg:w-auto", index === 0 ? "pr-4" : "px-4")}
                 >
                   <span className="eyebrow text-white/40 transition-colors group-hover:text-bright">{pad(index + 1)}</span>
                   <span className="text-[0.8125rem] font-medium leading-snug text-white/75 transition-colors group-hover:text-white">{division.name}</span>
@@ -153,14 +153,14 @@ export default function HomePage() {
               <div
                 key={fact.label}
                 className={cn(
-                  "flex flex-col-reverse justify-end gap-2.5 border-line py-7 lg:py-10",
+                  "flex flex-col-reverse justify-end gap-1.5 border-line py-5 lg:py-7",
                   index % 2 === 1 && "border-l pl-5 lg:pl-8",
                   index > 1 && "border-t lg:border-t-0",
                   index > 0 && "lg:border-l lg:pl-8",
                 )}
               >
                 <dt className="eyebrow text-muted">{fact.label}</dt>
-                <dd className="text-[2.35rem] font-medium leading-none tracking-[-0.045em] text-ink lg:text-[3.25rem]">{fact.value}</dd>
+                <dd className="text-[2rem] font-medium leading-none tracking-[-0.045em] text-ink lg:text-[2.6rem]">{fact.value}</dd>
               </div>
             ))}
           </dl>
@@ -168,45 +168,52 @@ export default function HomePage() {
       ) : null}
 
       <section className="bg-paper">
-        <div className="shell py-12 lg:py-16">
-          <div className="grid gap-8 lg:grid-cols-12 lg:gap-6">
-            <Reveal className="lg:col-span-6">
+        <div className="shell py-9 lg:py-12">
+          <div className="grid gap-6 lg:grid-cols-12 lg:gap-8">
+            <Reveal className="flex flex-col lg:col-span-5 lg:pr-4">
               <p className="eyebrow flex items-center gap-3 text-muted">
                 <span className="text-blue">(01)</span>
                 <span>{settings.intro_kicker}</span>
               </p>
-              <h2 className="mt-5 max-w-2xl text-headline font-medium">{settings.intro_title}</h2>
+              <h2 className="mt-3 max-w-[15ch] text-title font-medium">{settings.intro_title}</h2>
             </Reveal>
-            <Reveal className="lg:col-span-5 lg:col-start-8 lg:pt-8" delay={0.08}>
-              <div className="space-y-4">
-                {intro.map((paragraph, index) => (
-                  <p key={paragraph.slice(0, 40)} className={index === 0 ? "text-lead text-ink" : "text-[1.02rem] leading-[1.7] text-ink/70"}>
+            <Reveal className="lg:col-span-7" delay={0.08}>
+              <div className="border-t border-line pt-5">
+                {intro.slice(0, 1).map((paragraph) => (
+                  <p key={paragraph.slice(0, 40)} className="max-w-[62ch] text-[1.0625rem] leading-[1.6] text-ink">
                     {paragraph}
                   </p>
                 ))}
+                <div className="mt-3 flex flex-col gap-4 sm:flex-row sm:items-start sm:gap-6">
+                  <Button href="/about" variant="line" className="shrink-0 self-start sm:order-first">
+                    Read More
+                  </Button>
+                  {intro.slice(1).map((paragraph) => (
+                    <p key={paragraph.slice(0, 40)} className="max-w-[52ch] text-[0.9375rem] leading-[1.6] text-muted">
+                      {paragraph}
+                    </p>
+                  ))}
+                </div>
               </div>
-              <Button href="/about" variant="line" className="mt-7">
-                Read More
-              </Button>
             </Reveal>
           </div>
 
           {reasons.length > 0 ? (
-            <Reveal className="mt-10 lg:mt-12">
+            <Reveal className="mt-8 lg:mt-10">
               <h3 className="eyebrow text-ink">Why work with ASCOM</h3>
-              <ol className="mt-4 grid gap-px border border-ink/15 bg-ink/15 sm:grid-cols-2 lg:grid-cols-3 2xl:grid-cols-6">
+              <ol className="mt-3 grid gap-px border border-ink/15 bg-ink/15 sm:grid-cols-2 lg:grid-cols-3 2xl:grid-cols-6">
                 {reasons.map((item, index) => {
                   const Icon = reasonIcon(item.title);
                   return (
-                    <li key={item.id} className="flex flex-col bg-paper p-5 transition-colors duration-500 hover:bg-white">
+                    <li key={item.id} className="flex flex-col bg-paper p-4 transition-colors duration-500 hover:bg-white">
                       <div className="flex items-center justify-between gap-3">
-                        <span className="grid h-9 w-9 place-items-center border border-ink/15 text-blue">
-                          <Icon className="h-4 w-4" strokeWidth={1.5} aria-hidden />
+                        <span className="grid h-8 w-8 place-items-center border border-ink/15 text-blue">
+                          <Icon className="h-3.5 w-3.5" strokeWidth={1.5} aria-hidden />
                         </span>
                         <span className="eyebrow text-muted">{pad(index + 1)}</span>
                       </div>
-                      <h4 className="mt-4 text-base font-medium leading-snug tracking-tight">{item.title}</h4>
-                      <p className="mt-2 text-sm leading-6 text-muted">{item.summary}</p>
+                      <h4 className="mt-3 text-[0.9375rem] font-medium leading-snug tracking-tight">{item.title}</h4>
+                      <p className="mt-1.5 text-[0.8125rem] leading-5 text-muted">{item.summary}</p>
                     </li>
                   );
                 })}
@@ -217,7 +224,7 @@ export default function HomePage() {
       </section>
 
       <section className="bg-navy text-white">
-        <div className="shell py-12 lg:py-16">
+        <div className="shell py-9 lg:py-12">
           <DivisionIndex
             header={
               <Reveal>
@@ -226,6 +233,7 @@ export default function HomePage() {
                   index="02"
                   label="Businesses"
                   layout="stack"
+                  compact
                   className="lg:flex-col lg:items-start lg:justify-start"
                   title={
                     <>
@@ -249,11 +257,12 @@ export default function HomePage() {
       </section>
 
       <section className="bg-paper">
-        <div className="shell py-12 lg:py-16">
+        <div className="shell py-9 lg:py-12">
           <Reveal>
             <SectionHeading
               index="03"
               label="Industries and organisations"
+              compact
               title={
                 <>
                   Markets served, <span className="text-ink/50">registrations and clients.</span>
@@ -264,29 +273,30 @@ export default function HomePage() {
             />
           </Reveal>
 
-          <div className="mt-10 grid gap-5 lg:mt-12 lg:grid-cols-12">
-            <div className="lg:col-span-3">
+          <div className="mt-8 grid gap-4 lg:mt-10 lg:grid-cols-12 lg:gap-6">
+            <div className="flex items-baseline gap-3 lg:col-span-3 lg:block">
               <h3 className="eyebrow text-ink">Registrations</h3>
-              <p className="mt-2 text-sm text-muted">{registrations.length} registration bodies</p>
+              <p className="text-sm text-muted lg:mt-1.5">{registrations.length} registration bodies</p>
             </div>
-            <LogoGrid items={registrations} cols={{ base: 3, sm: 4, xl: 7 }} className="sm:grid-cols-4 lg:col-span-9 xl:grid-cols-7" />
+            <LogoGrid items={registrations} cols={{ base: 4, sm: 4, xl: 7 }} className="sm:grid-cols-4 lg:col-span-9 xl:grid-cols-7" />
           </div>
-          <div className="mt-8 grid gap-5 lg:grid-cols-12">
-            <div className="lg:col-span-3">
+          <div className="mt-5 grid gap-4 lg:grid-cols-12 lg:gap-6">
+            <div className="flex items-baseline gap-3 lg:col-span-3 lg:block">
               <h3 className="eyebrow text-ink">Clients</h3>
-              <p className="mt-2 text-sm text-muted">{clients.length} organisations</p>
+              <p className="text-sm text-muted lg:mt-1.5">{clients.length} organisations</p>
             </div>
-            <LogoGrid items={clients} cols={{ base: 3, md: 4, lg: 6 }} className="md:grid-cols-4 lg:col-span-9 lg:grid-cols-6" />
+            <LogoGrid items={clients} cols={{ base: 3, sm: 6, lg: 6, xl: 6 }} className="sm:grid-cols-6 lg:col-span-9 lg:grid-cols-6 xl:grid-cols-6" />
           </div>
         </div>
       </section>
 
       <section className="bg-white">
-        <div className="shell py-12 lg:py-16">
+        <div className="shell py-9 lg:py-12">
           <Reveal>
             <SectionHeading
               index="04"
               label="Values"
+              compact
               title={
                 <>
                   The values <span className="text-ink/50">ASCOM works by.</span>
@@ -294,20 +304,20 @@ export default function HomePage() {
               }
             />
           </Reveal>
-          <Reveal className="mt-10 lg:mt-12">
+          <Reveal className="mt-8 lg:mt-10">
             <ol className="grid gap-px border border-ink/15 bg-ink/15 sm:grid-cols-2 lg:grid-cols-3 2xl:grid-cols-6">
               {values.map((value, index) => {
                 const Icon = valueIcons[value.icon_key] ?? ShieldCheck;
                 return (
-                  <li key={value.id} className="flex flex-col bg-white p-5 transition-colors duration-500 hover:bg-paper">
+                  <li key={value.id} className="flex flex-col bg-white p-4 transition-colors duration-500 hover:bg-paper">
                     <div className="flex items-center justify-between gap-3">
-                      <span className="grid h-9 w-9 place-items-center border border-ink/15 text-blue">
-                        <Icon className="h-4 w-4" strokeWidth={1.5} aria-hidden />
+                      <span className="grid h-8 w-8 place-items-center border border-ink/15 text-blue">
+                        <Icon className="h-3.5 w-3.5" strokeWidth={1.5} aria-hidden />
                       </span>
                       <span className="eyebrow text-muted">{pad(index + 1)}</span>
                     </div>
-                    <h3 className="mt-4 text-base font-medium leading-snug tracking-tight">{value.title}</h3>
-                    <p className="mt-2 text-sm leading-6 text-muted">{value.description}</p>
+                    <h3 className="mt-3 text-[0.9375rem] font-medium leading-snug tracking-tight">{value.title}</h3>
+                    <p className="mt-1.5 text-[0.8125rem] leading-5 text-muted">{value.description}</p>
                   </li>
                 );
               })}
@@ -325,21 +335,21 @@ function LogoGrid({ items, cols, className }: { items: HomePayload["organization
   return (
     <ul className={cn("grid grid-cols-3 gap-px border border-line bg-line", className)}>
       {items.map((item) => (
-        <li key={item.id} className="group flex min-h-24 flex-col items-center justify-center gap-2 bg-white px-2 py-3 sm:min-h-28 sm:px-3 sm:py-3.5">
+        <li key={item.id} className="group flex min-h-[4.75rem] flex-col items-center justify-center gap-1.5 bg-white px-1.5 py-2.5 sm:min-h-[5.5rem] sm:px-2">
           {item.logo_url ? (
             // eslint-disable-next-line @next/next/no-img-element
             <img
               src={item.logo_url}
               alt={item.name}
               loading="lazy"
-              className="h-9 w-full object-contain transition-[filter,opacity] duration-500 sm:h-11 lg:opacity-80 lg:grayscale lg:group-hover:opacity-100 lg:group-hover:grayscale-0"
+              className="h-7 w-full object-contain transition-[filter,opacity] duration-500 sm:h-9 lg:opacity-80 lg:grayscale lg:group-hover:opacity-100 lg:group-hover:grayscale-0"
             />
           ) : (
-            <span aria-hidden className="grid h-9 w-full place-items-center sm:h-11">
-              <Building2 className="h-6 w-6 text-ink/20 sm:h-7 sm:w-7" strokeWidth={1.25} />
+            <span aria-hidden className="grid h-7 w-full place-items-center sm:h-9">
+              <Building2 className="h-5 w-5 text-ink/20 sm:h-6 sm:w-6" strokeWidth={1.25} />
             </span>
           )}
-          <span className="text-center text-[0.625rem] leading-[0.9rem] text-muted sm:text-[0.6875rem] sm:leading-4">{item.name}</span>
+          <span className="text-center text-[0.5625rem] leading-[0.8rem] text-muted sm:text-[0.625rem] sm:leading-3">{item.name}</span>
         </li>
       ))}
       <GridFill count={items.length} cols={cols} />

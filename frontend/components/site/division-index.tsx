@@ -13,10 +13,10 @@ export function DivisionIndex({ items, header }: { items: Entry[]; header?: Reac
   const current = items[active] ?? items[0];
 
   return (
-    <div className="grid gap-10 lg:grid-cols-12 lg:gap-6">
+    <div className="grid gap-7 lg:grid-cols-12 lg:gap-6">
       <div className="lg:col-span-5">
         {header}
-        <div className="relative mt-7 hidden aspect-[16/11] overflow-hidden bg-deep lg:block">
+        <div className="relative mt-6 hidden aspect-[16/11] overflow-hidden bg-deep lg:block">
           {items.map((item, index) => (
             <div key={item.slug} className={cn("absolute inset-0 transition-[opacity,transform] duration-[900ms] ease-out-expo", index === active ? "scale-100 opacity-100" : "scale-[1.04] opacity-0")}>
               <Photo src={item.image} alt={item.caption || item.name} company={item.company} sizes="(min-width: 1024px) 38vw, 1px" tag="top" className="absolute inset-0" />
@@ -40,7 +40,7 @@ export function DivisionIndex({ items, header }: { items: Entry[]; header?: Reac
                 href={`/businesses/${item.slug}`}
                 onMouseEnter={() => setActive(index)}
                 onFocus={() => setActive(index)}
-                className="group/row grid grid-cols-[2.5rem_minmax(0,1fr)_3rem] items-center gap-4 py-3 sm:grid-cols-[3.5rem_minmax(0,1fr)_auto] sm:py-3.5 lg:items-start"
+                className="group/row grid grid-cols-[2.5rem_minmax(0,1fr)_3rem] items-center gap-4 py-2.5 sm:grid-cols-[3.5rem_minmax(0,1fr)_auto] sm:py-3 lg:items-start"
               >
                 <span className={cn("eyebrow transition-colors lg:pt-2.5", on ? "text-bright" : "text-white/35")}>{pad(index + 1)}</span>
                 <span className="min-w-0">
