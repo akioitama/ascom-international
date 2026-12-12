@@ -8,7 +8,7 @@ ROOT = Path(__file__).resolve().parents[1]
 PUBLIC = ROOT / "frontend" / "public" / "media"
 sys.path.append(str(ROOT / "backend"))
 
-from app.content.galleries import GALLERIES  # noqa: E402
+from app.content.galleries import GALLERIES, LOCAL  # noqa: E402
 
 LOGO_SOURCE = Path(r"h:\Projects\Ascom\research-raw\logos")
 LOGO_MAP = {
@@ -67,6 +67,11 @@ def main() -> None:
         folder.mkdir(parents=True, exist_ok=True)
         for index, (url, _alt) in enumerate(images, start=1):
             destination = folder / f"{index:02d}.jpg"
+            if url == LOCAL:
+                # Supplied originals are copied ahead of time and never re-fetched.
+                if not destination.exists():
+                    raise SystemExit(f"Missing supplied photograph {destination}")
+                continue
             if destination.exists() and destination.stat().st_size > 1000:
                 continue
             response = None

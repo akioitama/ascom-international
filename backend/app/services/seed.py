@@ -572,6 +572,33 @@ PROJECT_ROWS = [
         "seo_title": "Wildlife ranger vehicle branding",
         "seo_description": "Vehicle painting and branding for Wildlife Rangers, published by ASCOM.",
     },
+    {
+        "slug": "zameen-head-office-signage",
+        "title": "Zameen.com head office signage",
+        "summary": "Signage, billboards and outdoor advertising for Zameen.com, the Zameen ARX project and Zameen Developments.",
+        "description": (
+            "Fabrication and manufacturing of custom signage for the Zameen.com head office, together "
+            "with the outdoor advertising built for the Zameen brand. The work covers the design, "
+            "production and installation of building signage, delivered to reflect the brand's "
+            "corporate identity.\n\n"
+            "The published photographs record three strands of that work. The Zameen.com Gulberg City "
+            "Centre signage was hoisted into position above the building and finished as an illuminated "
+            "fascia sign carrying the Zameen.com name above the Gulberg City Centre line. The Zameen ARX "
+            "billboards were built and installed on-site, with the tower render set between the "
+            "Zameen.com and Zameen ARX panels and the steel framework erected on the ground. Outdoor "
+            "advertising for Zameen Developments lists commercial outlets, smart offices, residential "
+            "apartments and penthouses alongside the development identity.\n\n"
+            "No floor area, contract value, campaign size or installation date is stated for this work. "
+            "Only the scope above is published."
+        ),
+        "division": "manufacturing",
+        "client_name": "Zameen.com",
+        "location": "Gulberg City Centre, Lahore",
+        "is_featured": False,
+        "sort_order": 13,
+        "seo_title": "Zameen.com head office signage",
+        "seo_description": "Signage, billboards and outdoor advertising for Zameen.com, Zameen ARX and Zameen Developments, by ASCOM International.",
+    },
 ]
 
 

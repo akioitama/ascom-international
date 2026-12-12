@@ -5,6 +5,8 @@ Only images that already appear on ascomintl.com are listed.
 """
 
 BASE = "https://ascomintl.com/wp-content/uploads/2025/05/"
+# Marks a gallery whose photographs were supplied as files rather than fetched from a URL.
+LOCAL = "local"
 
 GALLERIES: dict[str, list[tuple[str, str]]] = {
     "fire-crash-truck": [
@@ -61,5 +63,18 @@ GALLERIES: dict[str, list[tuple[str, str]]] = {
         (BASE + "WhatsApp-Image-2025-05-02-at-2.37.04-AM.jpeg", "Wildlife Rangers vehicle livery from ASCOM's published project gallery."),
         (BASE + "WhatsApp-Image-2025-05-02-at-2.37.04-AM-4.jpeg", "Wildlife Rangers door branding from ASCOM's published project gallery."),
         (BASE + "WhatsApp-Image-2025-05-02-at-2.37.04-AM-1.jpeg", "Further Wildlife Rangers vehicle photograph published by ASCOM."),
+    ],
+    # Supplied as originals and stored unchanged as /media/projects/zameen-head-office-signage/{n}.jpg.
+    # The source list, not a URL, drives the gallery; the url field is unused for these.
+    "zameen-head-office-signage": [
+        (LOCAL, "Crane lowering the Zameen.com Gulberg City Centre illuminated sign into position above the structure."),
+        (LOCAL, "Zameen.com Gulberg City Centre fascia sign lit against the night sky."),
+        (LOCAL, "Zameen ARX billboard at night, showing the tower render between the Zameen.com and Zameen ARX panels."),
+        (LOCAL, "Steel billboard framework under construction for a Zameen outdoor advertising site."),
+        (LOCAL, "Zameen.com Gulberg City Centre signage mounted above the building, seen past a construction crane."),
+        (LOCAL, "Crane and Zameen.com Gulberg City Centre signage above a curved office building at dusk."),
+        (LOCAL, "Zameen ARX billboard on a construction site, with the tower render beside the Zameen ARX logo panel."),
+        (LOCAL, "Zameen Developments billboard listing commercial outlets, smart offices, residential apartments and penthouses."),
+        (LOCAL, "Combined Zameen.com and Zameen ARX billboard, with the tower render installed between the two panels."),
     ],
 }

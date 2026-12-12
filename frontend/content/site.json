@@ -2407,6 +2407,83 @@
           "is_company_photo": true
         }
       ]
+    },
+    {
+      "id": "zameen-head-office-signage",
+      "slug": "zameen-head-office-signage",
+      "title": "Zameen.com head office signage",
+      "summary": "Signage, billboards and outdoor advertising for Zameen.com, the Zameen ARX project and Zameen Developments.",
+      "description": "Fabrication and manufacturing of custom signage for the Zameen.com head office, together with the outdoor advertising built for the Zameen brand. The work covers the design, production and installation of building signage, delivered to reflect the brand's corporate identity.\n\nThe published photographs record three strands of that work. The Zameen.com Gulberg City Centre signage was hoisted into position above the building and finished as an illuminated fascia sign carrying the Zameen.com name above the Gulberg City Centre line. The Zameen ARX billboards were built and installed on-site, with the tower render set between the Zameen.com and Zameen ARX panels and the steel framework erected on the ground. Outdoor advertising for Zameen Developments lists commercial outlets, smart offices, residential apartments and penthouses alongside the development identity.\n\nNo floor area, contract value, campaign size or installation date is stated for this work. Only the scope above is published.",
+      "client_name": "Zameen.com",
+      "location": "Gulberg City Centre, Lahore",
+      "cover_image": "/media/projects/zameen-head-office-signage/01.jpg",
+      "is_featured": false,
+      "is_active": true,
+      "sort_order": 13,
+      "seo_title": "Zameen.com head office signage",
+      "seo_description": "Signage, billboards and outdoor advertising for Zameen.com, Zameen ARX and Zameen Developments, by ASCOM International.",
+      "division_slug": "manufacturing",
+      "division": {
+        "id": "manufacturing",
+        "slug": "manufacturing",
+        "name": "Manufacturing"
+      },
+      "images": [
+        {
+          "id": "zameen-head-office-signage-1",
+          "url": "/media/projects/zameen-head-office-signage/01.jpg",
+          "alt": "Crane lowering the Zameen.com Gulberg City Centre illuminated sign into position above the structure.",
+          "is_company_photo": true
+        },
+        {
+          "id": "zameen-head-office-signage-2",
+          "url": "/media/projects/zameen-head-office-signage/02.jpg",
+          "alt": "Zameen.com Gulberg City Centre fascia sign lit against the night sky.",
+          "is_company_photo": true
+        },
+        {
+          "id": "zameen-head-office-signage-3",
+          "url": "/media/projects/zameen-head-office-signage/03.jpg",
+          "alt": "Zameen ARX billboard at night, showing the tower render between the Zameen.com and Zameen ARX panels.",
+          "is_company_photo": true
+        },
+        {
+          "id": "zameen-head-office-signage-4",
+          "url": "/media/projects/zameen-head-office-signage/04.jpg",
+          "alt": "Steel billboard framework under construction for a Zameen outdoor advertising site.",
+          "is_company_photo": true
+        },
+        {
+          "id": "zameen-head-office-signage-5",
+          "url": "/media/projects/zameen-head-office-signage/05.jpg",
+          "alt": "Zameen.com Gulberg City Centre signage mounted above the building, seen past a construction crane.",
+          "is_company_photo": true
+        },
+        {
+          "id": "zameen-head-office-signage-6",
+          "url": "/media/projects/zameen-head-office-signage/06.jpg",
+          "alt": "Crane and Zameen.com Gulberg City Centre signage above a curved office building at dusk.",
+          "is_company_photo": true
+        },
+        {
+          "id": "zameen-head-office-signage-7",
+          "url": "/media/projects/zameen-head-office-signage/07.jpg",
+          "alt": "Zameen ARX billboard on a construction site, with the tower render beside the Zameen ARX logo panel.",
+          "is_company_photo": true
+        },
+        {
+          "id": "zameen-head-office-signage-8",
+          "url": "/media/projects/zameen-head-office-signage/08.jpg",
+          "alt": "Zameen Developments billboard listing commercial outlets, smart offices, residential apartments and penthouses.",
+          "is_company_photo": true
+        },
+        {
+          "id": "zameen-head-office-signage-9",
+          "url": "/media/projects/zameen-head-office-signage/09.jpg",
+          "alt": "Combined Zameen.com and Zameen ARX billboard, with the tower render installed between the two panels.",
+          "is_company_photo": true
+        }
+      ]
     }
   ],
   "industries": [
