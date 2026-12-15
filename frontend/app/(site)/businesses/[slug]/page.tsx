@@ -17,15 +17,15 @@ import { pad } from "@/lib/utils";
 
 type Params = { slug: string };
 
-// Creative Solutions rotates six photographs behind the hero heading, one at a time. These are
-// the six hero assets in their current paths, each shown whole and uncropped.
+// The six Creative Solutions college images, supplied as originals and stored unchanged as
+// /media/creative-solutions/{n}.png. Each is shown whole, one at a time, in the hero.
 const CREATIVE_HERO_SLIDES = [
-  "/media/projects/zameen-head-office-signage/01.jpg",
-  "/media/projects/zameen-head-office-signage/02.jpg",
-  "/media/projects/zameen-head-office-signage/03.jpg",
-  "/media/projects/zameen-head-office-signage/04.jpg",
-  "/media/projects/zameen-head-office-signage/05.jpg",
-  "/media/projects/zameen-head-office-signage/06.jpg",
+  "/media/creative-solutions/01.png",
+  "/media/creative-solutions/02.png",
+  "/media/creative-solutions/03.png",
+  "/media/creative-solutions/04.png",
+  "/media/creative-solutions/05.png",
+  "/media/creative-solutions/06.png",
 ];
 
 export async function generateMetadata({ params }: { params: Promise<Params> }): Promise<Metadata> {

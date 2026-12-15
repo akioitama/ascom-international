@@ -49,11 +49,12 @@ export function PhotoSlideshow({ slides, interval = 6000 }: { slides: Slide[]; i
             transition: reduce ? "none" : "opacity 900ms var(--ease-out-expo)",
           }}
         >
-          <Image src={mediaUrl(slide.src)} alt="" aria-hidden fill sizes="100vw" className="scale-110 object-cover opacity-45 blur-2xl" />
-          <div className="absolute inset-0 bg-navy/45" />
           <Image src={mediaUrl(slide.src)} alt={slide.alt} fill priority={index === 0} sizes="100vw" className="object-contain" />
         </div>
       ))}
+      <p className="sr-only" aria-live="polite">
+        Photograph {active + 1} of {count}. {slides[active]?.alt}
+      </p>
       <div className="absolute inset-x-0 bottom-4 flex justify-end px-5 sm:px-8">
         <div className="flex items-center gap-3 border border-white/20 bg-midnight/55 px-3 py-2 backdrop-blur-md">
           <span className="eyebrow tabular-nums text-white/75">
