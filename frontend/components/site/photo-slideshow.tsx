@@ -39,14 +39,16 @@ export function PhotoSlideshow({ slides, interval = 6000 }: { slides: Slide[]; i
       onFocus={() => setFocused(true)}
       onBlur={() => setFocused(false)}
     >
-      {/* The box is exactly the hero band, and the band's height is derived from its width for
-          these ~2.22:1 collages, so `object-contain` fills the full width without cropping,
-          zooming or distortion. The collage is the only content in the band, so the controls
-          sit on the navy it already contains. */}
+      {/* The collages are about 2.22 to 1 while the hero band is squarer, so they are cropped
+          (`object-cover`) rather than letterboxed: the image always fills the full hero width and
+          height with no navy gutters. `object-center` keeps the middle of each collage in view,
+          and the gentle scale below trims the sideways crop on wide screens instead of zooming
+          in further. */}
       {slides.map((slide, index) => (
         <div
           key={slide.src}
           aria-hidden={index !== active}
+          data-active={index === active}
           className="absolute inset-0"
           style={{
             opacity: index === active ? 1 : 0,
@@ -59,15 +61,14 @@ export function PhotoSlideshow({ slides, interval = 6000 }: { slides: Slide[]; i
             fill
             priority={index === 0}
             sizes="100vw"
-            className="object-contain"
-            style={{ objectPosition: "center" }}
+            className="object-cover object-center lg:scale-[1.14] xl:scale-[1.2]"
           />
         </div>
       ))}
       <p className="sr-only" aria-live="polite">
         Photograph {active + 1} of {count}. {slides[active]?.alt}
       </p>
-      <div className="absolute inset-x-0 bottom-4 flex justify-end px-5 sm:px-8 lg:px-12 xl:px-16">
+      <div className="absolute inset-x-0 bottom-4 z-10 flex justify-end px-5 sm:px-8 lg:px-12 xl:px-16">
         <div className="flex items-center gap-3 border border-white/25 bg-midnight/70 px-3 py-2 backdrop-blur-md">
           <span className="eyebrow tabular-nums text-white">
             {pad(active + 1)} / {pad(count)}
