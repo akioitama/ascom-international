@@ -103,17 +103,19 @@ export function Header({
           </div>
         </div>
 
-        <div className="shell flex h-16 items-center justify-between gap-6 lg:h-[76px]">
+        <div className="shell relative flex h-16 items-center justify-between gap-6 lg:h-[76px] max-lg:gap-3 max-[1119px]:pr-[4.75rem] max-[511px]:pr-[4rem] max-[359px]:pr-[2.25rem] max-[335px]:pr-5">
           <Link href="/" className="shrink-0" onClick={close} aria-label="ASCOM International, home">
             {/* eslint-disable-next-line @next/next/no-img-element */}
             <img
               src="/media/brand/ascom-logo.png"
               alt="ASCOM International"
-              className={cn("h-9 w-auto transition-[filter] duration-500 lg:h-10 xl:h-11", !solid && "brightness-0 invert")}
+              className={cn("h-9 w-auto transition-[filter] duration-500 max-lg:h-7 lg:h-10 xl:h-11", !solid && "brightness-0 invert")}
             />
           </Link>
 
-          <nav aria-label="Primary" className="hidden h-full items-stretch lg:flex">
+          {/* The nav needs room for its seven items beside two marks on the right, so it appears
+              from 1120px rather than 1024px; below that the burger menu takes over. */}
+          <nav aria-label="Primary" className="hidden h-full items-stretch min-[1120px]:flex">
             <NavLink href="/" active={isActive("/")} onClick={close}>
               Home
             </NavLink>
@@ -215,16 +217,22 @@ export function Header({
             </NavLink>
           </nav>
 
-          <div className="flex items-center gap-2">
+          <div className="flex shrink-0 items-center gap-2 sm:gap-3">
+            {/* eslint-disable-next-line @next/next/no-img-element */}
+            <img
+              src="/media/brand/iso-certification.jpeg"
+              alt="ISO certification"
+              className="h-8 w-auto max-w-none shrink-0 sm:h-9 lg:h-11"
+            />
             {/* eslint-disable-next-line @next/next/no-img-element */}
             <img
               src="/media/brand/partnering-in-pakistan.png"
               alt="Partnering in Pakistan's Rise and Progress"
-              className="h-8 w-auto shrink-0 sm:h-9 lg:h-11"
+              className="h-7 w-auto max-w-none shrink-0 sm:h-8 lg:h-9"
             />
             <button
               type="button"
-              className="-mr-2 grid h-11 w-11 place-items-center lg:hidden"
+              className="absolute right-5 top-1/2 grid h-11 w-11 -translate-y-1/2 place-items-center sm:right-8 min-[1120px]:hidden"
               aria-expanded={open}
               aria-controls="mobile-menu"
               aria-label={open ? "Close menu" : "Open menu"}
@@ -236,7 +244,7 @@ export function Header({
         </div>
 
         {open ? (
-          <div id="mobile-menu" className="absolute inset-x-0 top-full h-[calc(100dvh-100px)] animate-menu-in overflow-y-auto border-t border-line bg-white text-ink lg:hidden">
+          <div id="mobile-menu" className="absolute inset-x-0 top-full h-[calc(100dvh-100px)] animate-menu-in overflow-y-auto border-t border-line bg-white text-ink min-[1120px]:hidden">
             <nav aria-label="Mobile" className="shell flex min-h-full flex-col pb-8 pt-4">
               <ul className="border-b border-line">
                 <MobileLink href="/" onClick={close} active={isActive("/")}>
@@ -286,10 +294,10 @@ function NavLink({ href, active, children, onClick }: { href: string; active: bo
       href={href}
       onClick={onClick}
       aria-current={active ? "page" : undefined}
-      className="group/nav relative flex items-center px-3 text-[0.875rem] font-medium xl:px-3.5"
+      className="group/nav relative flex items-center px-2 text-[0.875rem] font-medium xl:px-3.5"
     >
       <span className="opacity-90 transition-opacity group-hover/nav:opacity-100">{children}</span>
-      <span className={cn("absolute inset-x-3 bottom-0 h-0.5 origin-left bg-signal transition-transform duration-500 ease-out-expo xl:inset-x-3.5", active ? "scale-x-100" : "scale-x-0 group-hover/nav:scale-x-100")} />
+      <span className={cn("absolute inset-x-2 bottom-0 h-0.5 origin-left bg-signal transition-transform duration-500 ease-out-expo xl:inset-x-3.5", active ? "scale-x-100" : "scale-x-0 group-hover/nav:scale-x-100")} />
     </Link>
   );
 }
@@ -331,11 +339,11 @@ function MenuTrigger({
         onClick={onNavigate}
         aria-expanded={expanded}
         aria-current={active ? "page" : undefined}
-        className="group/nav relative flex items-center gap-1.5 px-3 text-[0.875rem] font-medium xl:px-3.5"
+        className="group/nav relative flex items-center gap-1.5 px-2 text-[0.875rem] font-medium xl:px-3.5"
       >
         <span className="opacity-90 transition-opacity group-hover/nav:opacity-100">{label}</span>
         <ChevronDown className={cn("h-3.5 w-3.5 opacity-60 transition-transform duration-300", expanded && "rotate-180")} strokeWidth={1.75} aria-hidden />
-        <span className={cn("absolute inset-x-3 bottom-0 h-0.5 origin-left bg-signal transition-transform duration-500 ease-out-expo xl:inset-x-3.5", active || expanded ? "scale-x-100" : "scale-x-0")} />
+        <span className={cn("absolute inset-x-2 bottom-0 h-0.5 origin-left bg-signal transition-transform duration-500 ease-out-expo xl:inset-x-3.5", active || expanded ? "scale-x-100" : "scale-x-0")} />
       </Link>
       {expanded ? (
         <div
