@@ -3,7 +3,7 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { ArrowLeft, ArrowRight } from "lucide-react";
 import { GridFill } from "@/components/site/grid-fill";
-import { HeroCarousel } from "@/components/site/hero-carousel";
+import { HeroPhotoPanel } from "@/components/site/hero-carousel";
 import { InquiryBand } from "@/components/site/inquiry-band";
 import { PageHero } from "@/components/site/page-hero";
 import { ProductCard } from "@/components/site/product-card";
@@ -17,8 +17,9 @@ import { pad } from "@/lib/utils";
 
 type Params = { slug: string };
 
-// Hero photographs for the creative hero carousel, in display order. Photographs 01 to 06 were
-// supplied directly; 07 to 09 are from the published Zameen.com signage project gallery.
+// Creative Solutions shows each hero photograph whole, in its own split-hero panel, cycling
+// one at a time. Photographs 01 to 06 were supplied directly; 07 to 09 are from the published
+// Zameen.com signage project gallery.
 const CREATIVE_HERO_SLIDES = [
   "/media/projects/wildlife-vehicle-branding/01.jpg",
   "/media/projects/zameen-head-office-signage/01.jpg",
@@ -51,12 +52,12 @@ export default async function DivisionPage({ params }: { params: Promise<Params>
   const offerings = division.offerings ?? [];
   const projects = division.projects ?? [];
   const heroSlides = slug === "creative-solutions" ? CREATIVE_HERO_SLIDES : division.hero_image ? [division.hero_image] : [];
-  const carousel = heroSlides.length > 1;
+  const slideshow = slug === "creative-solutions";
 
   return (
     <>
       <PageHero
-        variant="cover"
+        variant={slideshow ? "split" : "cover"}
         kicker="Business"
         index={`${pad(position + 1)} / ${pad(divisions.length)}`}
         title={division.name}
@@ -64,13 +65,20 @@ export default async function DivisionPage({ params }: { params: Promise<Params>
         image={division.hero_image}
         alt={division.hero_caption || division.name}
         company={division.hero_is_company_photo}
-        background={carousel ? <HeroCarousel images={heroSlides} alt={division.hero_caption || division.name} interval={6000} /> : undefined}
+        photo={
+          slideshow ? (
+            <HeroPhotoPanel
+              interval={6000}
+              slides={heroSlides.map((src, index) => ({ src, alt: index === 0 ? division.hero_caption || division.name : `${division.name} photograph ${index + 1}` }))}
+            />
+          ) : undefined
+        }
         crumbs={[{ href: "/", label: "Home" }, { href: "/businesses", label: "Businesses" }, { label: division.name }]}
         facts={[
           { label: "Services listed", value: pad(offerings.length) },
           { label: "Projects", value: pad(projects.length) },
           { label: "Catalogue items", value: pad(products.length) },
-          { label: "Photograph", value: carousel ? `${pad(heroSlides.length)} hero photographs` : division.hero_is_company_photo ? "ASCOM project photography" : "Atmospheric photograph" },
+          { label: "Photograph", value: slideshow ? `${pad(heroSlides.length)} hero photographs` : division.hero_is_company_photo ? "ASCOM project photography" : "Atmospheric photograph" },
         ]}
       />
 

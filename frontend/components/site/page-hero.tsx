@@ -18,6 +18,7 @@ export function PageHero({
   variant = "split",
   position,
   background,
+  photo,
   children,
 }: {
   kicker: string;
@@ -32,6 +33,7 @@ export function PageHero({
   variant?: "split" | "cover" | "plain";
   position?: string;
   background?: React.ReactNode;
+  photo?: React.ReactNode;
   children?: React.ReactNode;
 }) {
   const eyebrow = (dark: boolean) => (
@@ -101,7 +103,11 @@ export function PageHero({
             {children ? <div className="mt-9 animate-rise [animation-delay:240ms]">{children}</div> : null}
           </div>
         </div>
-        <Photo src={image} alt={alt} company={company} priority sizes="(min-width: 1024px) 45vw, 100vw" position={position} className="aspect-[4/3] lg:aspect-auto lg:min-h-[600px]" imgClassName="animate-hero-zoom" />
+        {photo ? (
+          photo
+        ) : (
+          <Photo src={image} alt={alt} company={company} priority sizes="(min-width: 1024px) 45vw, 100vw" position={position} className="aspect-[4/3] lg:aspect-auto lg:min-h-[600px]" imgClassName="animate-hero-zoom" />
+        )}
       </div>
       {facts ? <FactStrip facts={facts} tone="dark" /> : null}
     </section>
