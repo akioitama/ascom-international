@@ -61,7 +61,7 @@ export function PhotoSlideshow({ slides, interval = 6000 }: { slides: Slide[]; i
             fill
             priority={index === 0}
             sizes="100vw"
-            className="object-cover object-center lg:scale-[1.14] xl:scale-[1.2]"
+            className="object-cover object-center img-grade lg:scale-[1.14] xl:scale-[1.2]"
           />
         </div>
       ))}

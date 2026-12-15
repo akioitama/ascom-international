@@ -61,10 +61,11 @@ export function PageHero({
         {background ? (
           <div className={cn("absolute inset-0", backdrop === "cover" ? "z-0" : "-z-10")}>
             {background}
-            {/* A `cover` backdrop fills the band with detailed artwork, so it is damped slightly
-                more than a photograph with a single subject. It sits inside the backdrop layer,
-                below the band's scrims, so the text keeps its original contrast. */}
-            {backdrop === "cover" ? <div aria-hidden className="pointer-events-none absolute inset-0 bg-navy/25" /> : null}
+            {/* Same treatment as the single-photograph business heroes: the band's scrims over a
+                damped image. A collage carries far more light and detail than one photograph, so
+                its veil is heavier, which brings the band to the approximate luminance of the
+                other business pages while keeping each collage readable. */}
+            {backdrop === "cover" ? <div aria-hidden className="pointer-events-none absolute inset-0 bg-navy/60" /> : null}
           </div>
         ) : (
           <Photo src={image} alt={alt} company={company} priority sizes="100vw" position={position} tag="bottom-right" className="absolute inset-0 -z-10" imgClassName="animate-hero-zoom" />
