@@ -3,7 +3,7 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { ArrowLeft, ArrowRight } from "lucide-react";
 import { GridFill } from "@/components/site/grid-fill";
-import { HeroPhotoPanel } from "@/components/site/hero-carousel";
+import { PhotoSlideshow } from "@/components/site/photo-slideshow";
 import { InquiryBand } from "@/components/site/inquiry-band";
 import { PageHero } from "@/components/site/page-hero";
 import { ProductCard } from "@/components/site/product-card";
@@ -17,19 +17,15 @@ import { pad } from "@/lib/utils";
 
 type Params = { slug: string };
 
-// Creative Solutions shows each hero photograph whole, in its own split-hero panel, cycling
-// one at a time. Photographs 01 to 06 were supplied directly; 07 to 09 are from the published
-// Zameen.com signage project gallery.
+// Creative Solutions rotates six photographs behind the hero heading, one at a time. These are
+// the six hero assets in their current paths, each shown whole and uncropped.
 const CREATIVE_HERO_SLIDES = [
-  "/media/projects/wildlife-vehicle-branding/01.jpg",
   "/media/projects/zameen-head-office-signage/01.jpg",
+  "/media/projects/zameen-head-office-signage/02.jpg",
+  "/media/projects/zameen-head-office-signage/03.jpg",
+  "/media/projects/zameen-head-office-signage/04.jpg",
   "/media/projects/zameen-head-office-signage/05.jpg",
   "/media/projects/zameen-head-office-signage/06.jpg",
-  "/media/projects/zameen-head-office-signage/03.jpg",
-  "/media/projects/zameen-head-office-signage/02.jpg",
-  "/media/projects/zameen-head-office-signage/09.jpg",
-  "/media/projects/zameen-head-office-signage/07.jpg",
-  "/media/projects/zameen-head-office-signage/08.jpg",
 ];
 
 export async function generateMetadata({ params }: { params: Promise<Params> }): Promise<Metadata> {
@@ -57,7 +53,7 @@ export default async function DivisionPage({ params }: { params: Promise<Params>
   return (
     <>
       <PageHero
-        variant={slideshow ? "split" : "cover"}
+        variant="cover"
         kicker="Business"
         index={`${pad(position + 1)} / ${pad(divisions.length)}`}
         title={division.name}
@@ -65,9 +61,9 @@ export default async function DivisionPage({ params }: { params: Promise<Params>
         image={division.hero_image}
         alt={division.hero_caption || division.name}
         company={division.hero_is_company_photo}
-        photo={
+        background={
           slideshow ? (
-            <HeroPhotoPanel
+            <PhotoSlideshow
               interval={6000}
               slides={heroSlides.map((src, index) => ({ src, alt: index === 0 ? division.hero_caption || division.name : `${division.name} photograph ${index + 1}` }))}
             />
