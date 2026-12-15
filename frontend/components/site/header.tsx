@@ -223,7 +223,7 @@ export function Header({
             {/* eslint-disable-next-line @next/next/no-img-element */}
             <img
               src="/media/brand/iso-certification.png"
-              alt="ISO certification"
+              alt="ISO certified company"
               className="h-7 w-auto max-w-none shrink-0 sm:h-8 lg:h-10"
             />
             {/* eslint-disable-next-line @next/next/no-img-element */}

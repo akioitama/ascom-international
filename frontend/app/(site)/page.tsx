@@ -220,6 +220,35 @@ export default function HomePage() {
               </ol>
             </Reveal>
           ) : null}
+
+          {/* Certification band. The company confirmed the ISO 9001:2015 certification on
+              16 December 2026, which overrides the earlier "do not publish" note in
+              docs/verification-needed.md. Keep this wording accurate: it is a certification
+              claim on a public page. */}
+          <Reveal className="mt-8 lg:mt-10">
+            <div className="flex flex-col gap-5 border-t border-ink/15 pt-5 sm:flex-row sm:items-center sm:justify-between sm:gap-8">
+              <div className="flex flex-col gap-4 sm:flex-row sm:items-center sm:gap-5">
+                {/* Fixed square box: the mark is nearly 1:1, and Preflight's `max-width: 100%`
+                    would otherwise stretch it to the row width on narrow screens. */}
+                {/* eslint-disable-next-line @next/next/no-img-element */}
+                <img
+                  src="/media/brand/iso-certification.png"
+                  alt="ISO certified company mark"
+                  className="h-16 w-16 max-w-none shrink-0 object-contain lg:h-20 lg:w-20"
+                />
+                <div>
+                  <p className="eyebrow text-blue">ISO certified company</p>
+                  <h3 className="mt-2 text-title font-medium">Certified processes, documented work.</h3>
+                  <p className="mt-2 max-w-[58ch] text-[0.9375rem] leading-6 text-muted">
+                    ASCOM International holds ISO certification. Production, quality checks and delivery are run to a documented management system, from the Sundar Industrial Estate factory through to site.
+                  </p>
+                </div>
+              </div>
+              <Button href="/about" variant="line" className="shrink-0 self-start sm:self-center">
+                About the company
+              </Button>
+            </div>
+          </Reveal>
         </div>
       </section>
 
