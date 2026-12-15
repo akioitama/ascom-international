@@ -82,6 +82,63 @@
   ],
   "divisions": [
     {
+      "slug": "military-and-defence",
+      "name": "Military and Defence Supplies",
+      "summary": "Procurement, manufacturing and integrated supply for defence and security.",
+      "body": "ASCOM is a Pakistan-based supplier of military, defence, security and other government equipment, with manufacturing, international trading, product development, engineering and project execution.\n\nThe portfolio covers uniforms and personal kit, field and camp equipment, safety and emergency gear, engineering supplies, vehicles and mobility support, communications, camp infrastructure and defence support materials.",
+      "hero_image": "/media/projects/fire-crash-truck/02.jpg",
+      "hero_caption": "Fire crash trucks supplied to DGP Army.",
+      "hero_is_company_photo": true,
+      "is_active": true,
+      "show_in_navigation": true,
+      "sort_order": 1,
+      "seo_title": "Military and Defence Supplies",
+      "seo_description": "Military, defence and security supply from ASCOM International.",
+      "id": "military-and-defence",
+      "offerings": [
+        {
+          "id": "defence-offer-1",
+          "title": "Uniforms and personal equipment",
+          "description": "Uniforms, boots, helmets, backpacks, belts and related kit."
+        },
+        {
+          "id": "defence-offer-2",
+          "title": "Field and operational equipment",
+          "description": "Tents, field furniture, storage, tools and portable lighting."
+        },
+        {
+          "id": "defence-offer-3",
+          "title": "Safety, protection and emergency equipment",
+          "description": "Extinguishers, first aid, high-visibility gear, barriers and emergency response items."
+        },
+        {
+          "id": "defence-offer-4",
+          "title": "Engineering and technical supplies",
+          "description": "Generators, tools, electrical materials and workshop supplies."
+        },
+        {
+          "id": "defence-offer-5",
+          "title": "Vehicles and mobility support",
+          "description": "Military trucks, spare parts, tyres, fuel and water containers, and vehicle accessories."
+        },
+        {
+          "id": "defence-offer-6",
+          "title": "Communications and electronics",
+          "description": "Radios, accessories, solar power, searchlights and related equipment."
+        },
+        {
+          "id": "defence-offer-7",
+          "title": "Camp infrastructure",
+          "description": "Prefabricated cabins, portable toilets, kitchens, water storage and temporary shelters."
+        },
+        {
+          "id": "defence-offer-8",
+          "title": "Defence support materials",
+          "description": "Camouflage nets, barrier systems, gabions and security barriers."
+        }
+      ]
+    },
+    {
       "slug": "creative-solutions",
       "name": "Creative Solutions",
       "summary": "Signage, brand visibility and marketing material. ASCOM has worked in signage media since 2018.",
@@ -91,7 +148,7 @@
       "hero_is_company_photo": true,
       "is_active": true,
       "show_in_navigation": true,
-      "sort_order": 1,
+      "sort_order": 2,
       "seo_title": "Creative Solutions",
       "seo_description": "Signage, branding, road signs, packaging and related creative services from ASCOM International.",
       "id": "creative-solutions",
@@ -143,7 +200,7 @@
       "hero_is_company_photo": true,
       "is_active": true,
       "show_in_navigation": true,
-      "sort_order": 2,
+      "sort_order": 3,
       "seo_title": "Construction",
       "seo_description": "Construction by ASCOM International, including highways, bridges, buildings, power, dams and airports.",
       "id": "construction",
@@ -235,7 +292,7 @@
       "hero_is_company_photo": true,
       "is_active": true,
       "show_in_navigation": true,
-      "sort_order": 3,
+      "sort_order": 4,
       "seo_title": "Manufacturing",
       "seo_description": "Metal, plastic and electrical manufacturing at ASCOM International's Sundar factory.",
       "id": "manufacturing",
@@ -307,7 +364,7 @@
       "hero_is_company_photo": false,
       "is_active": true,
       "show_in_navigation": true,
-      "sort_order": 4,
+      "sort_order": 5,
       "seo_title": "Technology Solutions",
       "seo_description": "Computers, servers, storage, CCTV and IT support from ASCOM International.",
       "id": "technology-solutions",
@@ -394,7 +451,7 @@
       "hero_is_company_photo": true,
       "is_active": true,
       "show_in_navigation": true,
-      "sort_order": 5,
+      "sort_order": 6,
       "seo_title": "Engineering",
       "seo_description": "Mechanical, civil, fabrication and infrastructure engineering by ASCOM International.",
       "id": "engineering",
@@ -436,7 +493,7 @@
       "hero_is_company_photo": true,
       "is_active": true,
       "show_in_navigation": true,
-      "sort_order": 6,
+      "sort_order": 7,
       "seo_title": "Safety",
       "seo_description": "Road safety products, road signs and fire safety systems from ASCOM International.",
       "id": "safety",
@@ -488,7 +545,7 @@
       "hero_is_company_photo": true,
       "is_active": true,
       "show_in_navigation": true,
-      "sort_order": 7,
+      "sort_order": 8,
       "seo_title": "Vehicle Customisation",
       "seo_description": "Specialised vehicles and vehicle bodies by ASCOM International.",
       "id": "vehicle-customisation",
@@ -516,63 +573,6 @@
       ]
     },
     {
-      "slug": "military-and-defence",
-      "name": "Military and Defence Supplies",
-      "summary": "Procurement, manufacturing and integrated supply for defence and security.",
-      "body": "ASCOM is a Pakistan-based supplier of military, defence, security and other government equipment, with manufacturing, international trading, product development, engineering and project execution.\n\nThe portfolio covers uniforms and personal kit, field and camp equipment, safety and emergency gear, engineering supplies, vehicles and mobility support, communications, camp infrastructure and defence support materials.",
-      "hero_image": "/media/projects/fire-crash-truck/02.jpg",
-      "hero_caption": "Fire crash trucks supplied to DGP Army.",
-      "hero_is_company_photo": true,
-      "is_active": true,
-      "show_in_navigation": true,
-      "sort_order": 8,
-      "seo_title": "Military and Defence Supplies",
-      "seo_description": "Military, defence and security supply from ASCOM International.",
-      "id": "military-and-defence",
-      "offerings": [
-        {
-          "id": "defence-offer-1",
-          "title": "Uniforms and personal equipment",
-          "description": "Uniforms, boots, helmets, backpacks, belts and related kit."
-        },
-        {
-          "id": "defence-offer-2",
-          "title": "Field and operational equipment",
-          "description": "Tents, field furniture, storage, tools and portable lighting."
-        },
-        {
-          "id": "defence-offer-3",
-          "title": "Safety, protection and emergency equipment",
-          "description": "Extinguishers, first aid, high-visibility gear, barriers and emergency response items."
-        },
-        {
-          "id": "defence-offer-4",
-          "title": "Engineering and technical supplies",
-          "description": "Generators, tools, electrical materials and workshop supplies."
-        },
-        {
-          "id": "defence-offer-5",
-          "title": "Vehicles and mobility support",
-          "description": "Military trucks, spare parts, tyres, fuel and water containers, and vehicle accessories."
-        },
-        {
-          "id": "defence-offer-6",
-          "title": "Communications and electronics",
-          "description": "Radios, accessories, solar power, searchlights and related equipment."
-        },
-        {
-          "id": "defence-offer-7",
-          "title": "Camp infrastructure",
-          "description": "Prefabricated cabins, portable toilets, kitchens, water storage and temporary shelters."
-        },
-        {
-          "id": "defence-offer-8",
-          "title": "Defence support materials",
-          "description": "Camouflage nets, barrier systems, gabions and security barriers."
-        }
-      ]
-    },
-    {
       "slug": "road-beautification",
       "name": "Road Beautification",
       "summary": "No published page or service description was found.",
@@ -582,7 +582,7 @@
       "hero_is_company_photo": false,
       "is_active": false,
       "show_in_navigation": false,
-      "sort_order": 8,
+      "sort_order": 9,
       "seo_title": "Road Beautification",
       "seo_description": "Inactive until a service description is confirmed.",
       "id": "road-beautification",
@@ -598,7 +598,7 @@
       "hero_is_company_photo": false,
       "is_active": false,
       "show_in_navigation": false,
-      "sort_order": 9,
+      "sort_order": 10,
       "seo_title": "Waste Management",
       "seo_description": "Inactive until a service description is confirmed.",
       "id": "waste-management",
