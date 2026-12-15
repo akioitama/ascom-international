@@ -218,11 +218,13 @@ export function Header({
           </nav>
 
           <div className="flex shrink-0 items-center gap-2 sm:gap-3">
+            {/* The ISO mark is trim-cropped, so its artwork nearly fills its file and needs a
+                slightly smaller box than the wordmark beside it to sit level in the bar. */}
             {/* eslint-disable-next-line @next/next/no-img-element */}
             <img
-              src="/media/brand/iso-certification.jpeg"
+              src="/media/brand/iso-certification.png"
               alt="ISO certification"
-              className="h-8 w-auto max-w-none shrink-0 sm:h-9 lg:h-11"
+              className="h-7 w-auto max-w-none shrink-0 sm:h-8 lg:h-10"
             />
             {/* eslint-disable-next-line @next/next/no-img-element */}
             <img
