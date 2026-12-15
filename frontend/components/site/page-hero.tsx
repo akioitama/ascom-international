@@ -18,6 +18,7 @@ export function PageHero({
   variant = "split",
   position,
   background,
+  tall = false,
   children,
 }: {
   kicker: string;
@@ -32,6 +33,7 @@ export function PageHero({
   variant?: "split" | "cover" | "plain";
   position?: string;
   background?: React.ReactNode;
+  tall?: boolean;
   children?: React.ReactNode;
 }) {
   const eyebrow = (dark: boolean) => (
@@ -43,6 +45,10 @@ export function PageHero({
   );
 
   if (variant === "cover") {
+    // `tall` keeps the photograph band at the reading-friendly desktop height and lets the
+    // content set the height on small screens, where a wide image would otherwise leave a
+    // large empty band. Other cover heroes keep the viewport-based minimum.
+    const band = tall ? "lg:min-h-[min(60vh,620px)]" : "min-h-[min(76vh,760px)]";
     return (
       <section className="relative isolate overflow-hidden bg-navy text-white">
         {background ? (
@@ -52,7 +58,7 @@ export function PageHero({
         )}
         <div className="absolute inset-0 -z-10 bg-gradient-to-t from-navy via-navy/60 to-navy/25" />
         <div className="absolute inset-0 -z-10 bg-gradient-to-r from-navy/80 via-navy/30 to-transparent" />
-        <div className="shell flex min-h-[min(76vh,760px)] flex-col justify-between pb-12 pt-8 lg:pb-16 lg:pt-10">
+        <div className={cn("shell flex flex-col justify-between pt-8 lg:pt-10", tall ? "pb-20 sm:pb-24 lg:pb-16" : "pb-12 lg:pb-16", band)}>
           {crumbs ? <Crumbs items={crumbs} tone="dark" /> : <span />}
           <div className="mt-28 max-w-5xl">
             <div className="animate-rise">{eyebrow(true)}</div>

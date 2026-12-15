@@ -61,6 +61,7 @@ export default async function DivisionPage({ params }: { params: Promise<Params>
         image={division.hero_image}
         alt={division.hero_caption || division.name}
         company={division.hero_is_company_photo}
+        tall={slideshow}
         background={
           slideshow ? (
             <PhotoSlideshow
