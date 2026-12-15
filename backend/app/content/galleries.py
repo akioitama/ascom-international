@@ -76,5 +76,11 @@ GALLERIES: dict[str, list[tuple[str, str]]] = {
         (LOCAL, "Zameen ARX billboard on a construction site, with the tower render beside the Zameen ARX logo panel."),
         (LOCAL, "Zameen Developments billboard listing commercial outlets, smart offices, residential apartments and penthouses."),
         (LOCAL, "Combined Zameen.com and Zameen ARX billboard, with the tower render installed between the two panels."),
+        (LOCAL, "Zameen.com Gulberg City Centre sign being lifted by crane above the steel framework of the building."),
+        (LOCAL, "Zameen.com Gulberg City Centre illuminated fascia sign installed above the head office building."),
+        (LOCAL, "Crane and steelwork around the Zameen.com Gulberg City Centre sign as it is positioned at the top of the building."),
+        (LOCAL, "Zameen ARX billboard at night, lighting the tower render beside the Zameen ARX lettering."),
+        (LOCAL, "Zameen.com billboard on the Zameen LAKE CITY site, lit after dark."),
+        (LOCAL, "Zameen.com advertising panels mounted on an office building beside the construction crane."),
     ],
 }

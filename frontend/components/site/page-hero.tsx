@@ -17,6 +17,7 @@ export function PageHero({
   index,
   variant = "split",
   position,
+  background,
   children,
 }: {
   kicker: string;
@@ -30,6 +31,7 @@ export function PageHero({
   index?: string;
   variant?: "split" | "cover" | "plain";
   position?: string;
+  background?: React.ReactNode;
   children?: React.ReactNode;
 }) {
   const eyebrow = (dark: boolean) => (
@@ -43,7 +45,11 @@ export function PageHero({
   if (variant === "cover") {
     return (
       <section className="relative isolate overflow-hidden bg-navy text-white">
-        <Photo src={image} alt={alt} company={company} priority sizes="100vw" position={position} tag="bottom-right" className="absolute inset-0 -z-10" imgClassName="animate-hero-zoom" />
+        {background ? (
+          background
+        ) : (
+          <Photo src={image} alt={alt} company={company} priority sizes="100vw" position={position} tag="bottom-right" className="absolute inset-0 -z-10" imgClassName="animate-hero-zoom" />
+        )}
         <div className="absolute inset-0 -z-10 bg-gradient-to-t from-navy via-navy/60 to-navy/25" />
         <div className="absolute inset-0 -z-10 bg-gradient-to-r from-navy/80 via-navy/30 to-transparent" />
         <div className="shell flex min-h-[min(76vh,760px)] flex-col justify-between pb-12 pt-8 lg:pb-16 lg:pt-10">
