@@ -33,12 +33,16 @@ export function PhotoSlideshow({ slides, interval = 6000 }: { slides: Slide[]; i
 
   return (
     <div
-      className="absolute inset-0 -z-10 bg-navy"
+      className="absolute inset-0 z-0 flex items-center justify-center bg-navy"
       onMouseEnter={() => setHovered(true)}
       onMouseLeave={() => setHovered(false)}
       onFocus={() => setFocused(true)}
       onBlur={() => setFocused(false)}
     >
+      {/* The box is exactly the hero band, and the band's height is derived from its width for
+          these ~2.22:1 collages, so `object-contain` fills the full width without cropping,
+          zooming or distortion. The collage is the only content in the band, so the controls
+          sit on the navy it already contains. */}
       {slides.map((slide, index) => (
         <div
           key={slide.src}
@@ -49,15 +53,23 @@ export function PhotoSlideshow({ slides, interval = 6000 }: { slides: Slide[]; i
             transition: reduce ? "none" : "opacity 900ms var(--ease-out-expo)",
           }}
         >
-          <Image src={mediaUrl(slide.src)} alt={slide.alt} fill priority={index === 0} sizes="100vw" className="object-contain" />
+          <Image
+            src={mediaUrl(slide.src)}
+            alt={slide.alt}
+            fill
+            priority={index === 0}
+            sizes="100vw"
+            className="object-contain"
+            style={{ objectPosition: "center" }}
+          />
         </div>
       ))}
       <p className="sr-only" aria-live="polite">
         Photograph {active + 1} of {count}. {slides[active]?.alt}
       </p>
-      <div className="absolute inset-x-0 bottom-4 flex justify-end px-5 sm:px-8">
-        <div className="flex items-center gap-3 border border-white/20 bg-midnight/55 px-3 py-2 backdrop-blur-md">
-          <span className="eyebrow tabular-nums text-white/75">
+      <div className="absolute inset-x-0 bottom-4 flex justify-end px-5 sm:px-8 lg:px-12 xl:px-16">
+        <div className="flex items-center gap-3 border border-white/25 bg-midnight/70 px-3 py-2 backdrop-blur-md">
+          <span className="eyebrow tabular-nums text-white">
             {pad(active + 1)} / {pad(count)}
           </span>
           <ul className="flex items-center gap-1.5" aria-label="Photographs">
