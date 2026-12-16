@@ -12,9 +12,9 @@ from pathlib import Path
 URL = sys.argv[1] if len(sys.argv) > 1 else "http://localhost:3123/"
 
 EXPECTED = {
-    "hero_title": "Securing Trade, Safeguarding Every Journey.",
-    "hero_text": "Signage, materials, equipment and road safety since 2018, with manufacturing, technology, construction and supply as part of the same company.",
-    "hero_intro": "ASCOM has worked in signage media since 2018, and that is only one part of the company. The same business also manufactures, fits out vehicles and takes on wider project work.",
+    "hero_title": "Delivering Excellence Across Industries.",
+    "hero_text": "Professional, corporate, and representative of manufacturing, construction, technology, supplies, defence and signage.",
+    "hero_intro": "",
     "intro_title": "More Than Signage. A Diversified Business.",
     "intro_p1": "ASCOM International is a diversified business organization providing reliable products, services, and solutions across multiple industries.",
     "intro_p2": "With capabilities spanning manufacturing, construction, technology solutions, branding and advertising, general order supplies, and military supplies, we serve private-sector businesses, government departments, institutions, and corporate clients.",

@@ -99,9 +99,9 @@ def _load(db: Session) -> None:
 
     settings_copy = {
         "hero_kicker": "ASCOM International · Lahore",
-        "hero_title": "Securing Trade, Safeguarding Every Journey.",
-        "hero_text": "Signage, materials, equipment and road safety since 2018, with manufacturing, technology, construction and supply as part of the same company.",
-        "hero_intro": "ASCOM has worked in signage media since 2018, and that is only one part of the company. The same business also manufactures, fits out vehicles and takes on wider project work.",
+        "hero_title": "Delivering Excellence Across Industries.",
+        "hero_text": "Professional, corporate, and representative of manufacturing, construction, technology, supplies, defence and signage.",
+        "hero_intro": "",
         "intro_kicker": "The company",
         "intro_title": "More Than Signage. A Diversified Business.",
         # The company profile document's introduction, set out as three paragraphs for the

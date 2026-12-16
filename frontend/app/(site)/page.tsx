@@ -28,7 +28,7 @@ import type { HomePayload } from "@/lib/types";
 import { cn, numberWord, pad, paragraphs } from "@/lib/utils";
 
 export const metadata: Metadata = {
-  title: "Securing Trade, Safeguarding Every Journey.",
+  title: "Delivering Excellence Across Industries.",
   description: "ASCOM International supplies signage, materials, equipment and road safety, and also manufactures, builds and supplies technology.",
   alternates: { canonical: "/" },
 };
@@ -113,8 +113,11 @@ export default function HomePage() {
               </h1>
               <p className="mt-5 max-w-xl animate-rise text-lead text-white/75 [animation-delay:240ms]">{settings.hero_text}</p>
               {/* Supplied hero introduction. It sits under the supporting text in the same
-                  column and keeps the existing body type, stepped back one tone. */}
-              <p className="mt-3.5 max-w-xl animate-rise text-[0.9375rem] leading-6 text-white/60 [animation-delay:300ms]">{heroIntro}</p>
+                  column and keeps the existing body type, stepped back one tone. Rendered only
+                  when supplied, so the hero can run on the title and supporting line alone. */}
+              {heroIntro ? (
+                <p className="mt-3.5 max-w-xl animate-rise text-[0.9375rem] leading-6 text-white/60 [animation-delay:300ms]">{heroIntro}</p>
+              ) : null}
               <div className="mt-7 flex animate-rise flex-wrap gap-3 [animation-delay:360ms]">
                 <Button href="/businesses" variant="light" size="lg">
                   Explore Our Capabilities
