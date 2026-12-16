@@ -329,8 +329,11 @@ export default function HomePage() {
               <h3 className="eyebrow text-ink">Registrations</h3>
               <p className="text-sm text-muted lg:mt-1.5">{registrations.length} registration bodies</p>
             </div>
-            {/* One bordered stack: the two rows share a single hairline seam, the same 1px gap the
-                clients grid uses, instead of two separate borders meeting. */}
+            {/* One hairline stack. Both rows are grids inside this same flex container with a 1px
+                gap, and the container's line-coloured background shows through every gap, so each
+                column boundary in both rows is the same 1px line and the rows meet on a single 1px
+                seam. Cells paint white over that ground; the fill cells keep the paper tone. Any
+                per-cell border would double these lines, so separators stay on this one rule. */}
             <div className="flex flex-col gap-px overflow-hidden rounded-[1px] border border-line bg-line lg:col-span-9">
               {registrationRows.map((row, index) => (
                 <LogoGrid
