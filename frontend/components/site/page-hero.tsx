@@ -55,7 +55,14 @@ export function PageHero({
   if (variant === "cover") {
     // `tall` reserves extra room under the copy on desktop so a wide, short backdrop does not
     // run into the description; the band's height itself stays viewport-based.
-    const band = "min-h-[min(76vh,760px)]";
+    //
+    // With a `contain` backdrop the artwork sits at its own height inside the band, so a
+    // viewport-height band leaves a stretch of empty navy under the collage. In that case the
+    // band is sized by its content instead: the collage is pinned to the top, the copy is
+    // pushed to the collage's bottom edge, and the shell's bottom padding closes up to the
+    // fact strip, so the strip sits right behind the collage with no dead space.
+    const fitted = backdrop === "contain" && background;
+    const band = fitted ? "" : "min-h-[min(76vh,760px)]";
     return (
       <section className="relative isolate overflow-hidden bg-navy text-white">
         {background ? (
@@ -72,9 +79,21 @@ export function PageHero({
         )}
         <div aria-hidden className="pointer-events-none absolute inset-0 -z-10 bg-gradient-to-t from-navy via-navy/60 to-navy/25" />
         <div aria-hidden className="pointer-events-none absolute inset-0 -z-10 bg-gradient-to-r from-navy/80 via-navy/30 to-transparent" />
-        <div className={cn("shell flex flex-col justify-between pt-8 lg:pt-10", tall ? "pb-20 sm:pb-24 lg:pb-16" : "pb-12 lg:pb-16", band)}>
-          {crumbs ? <Crumbs items={crumbs} tone="dark" /> : <span />}
-          <div className="mt-28 max-w-5xl">
+        <div className={cn("shell flex flex-col pt-8 lg:pt-10", fitted ? "justify-start pb-12 lg:pb-16" : "justify-between", !fitted && (tall ? "pb-20 sm:pb-24 lg:pb-16" : "pb-12 lg:pb-16"), band)}>
+          {fitted ? (
+            // Lifted out of the flow so the copy below is measured from the band top, exactly
+            // where the collage is pinned. It keeps the same offset as the normal shell padding.
+            <div className="absolute inset-x-0 top-8 lg:top-10">{crumbs ? <Crumbs items={crumbs} tone="dark" /> : <span />}</div>
+          ) : (
+            crumbs ? <Crumbs items={crumbs} tone="dark" /> : <span />
+          )}
+          {/* With a `contain` backdrop the copy is pushed clear of the collage's bottom edge.
+              The collages are 2.94 to 1, so their height is 33.79% of the band width, measured
+              from the band top where they are pinned; the shell's top padding (`pt-8`/`pt-10`)
+              is subtracted because the margin starts from the padding edge. That keeps the
+              headline off the artwork while the band stays content-sized and the fact strip
+              closes up behind it. */}
+          <div className={fitted ? "mt-[calc(33.79vw-2rem)] lg:mt-[calc(33.79vw-2.5rem)] max-w-5xl" : "mt-28 max-w-5xl"}>
             <div className="animate-rise">{eyebrow(true)}</div>
             <h1 className="mt-6 animate-rise text-display font-medium [animation-delay:80ms]">{title}</h1>
             {text ? <div className="mt-7 max-w-2xl animate-rise text-lead text-white/75 [animation-delay:160ms]">{text}</div> : null}
