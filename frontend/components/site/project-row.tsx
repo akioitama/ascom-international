@@ -1,9 +1,10 @@
 "use client";
 
-import { ArrowLeft, ArrowRight, ArrowUpRight } from "lucide-react";
+import { ArrowLeft, ArrowRight, ArrowUpRight, Image as ImageIcon } from "lucide-react";
 import Link from "next/link";
 import { useCallback, useEffect, useRef, useState } from "react";
 import { Photo } from "@/components/site/photo";
+import { Plate } from "@/components/site/plate";
 import type { ProjectCard as Project } from "@/lib/types";
 import { cn, pad } from "@/lib/utils";
 
@@ -189,6 +190,7 @@ function ProjectBrowseCard({ project, index, priority }: { project: Project; ind
             priority={priority}
             sizes="(min-width: 1024px) 336px, (min-width: 640px) 304px, 78vw"
             className="absolute inset-0"
+            fallback={<Plate icon={ImageIcon} label={project.division?.name} title={project.title} index={index} className="absolute inset-0" />}
           />
           <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-navy/70 via-navy/10 to-transparent opacity-80 transition-opacity duration-500 group-hover:opacity-95" />
           <div className="pointer-events-none absolute inset-0 ring-1 ring-inset ring-ink/[0.07]" />

@@ -2843,6 +2843,76 @@
       "is_active": true
     },
     {
+      "id": "org-41",
+      "name": "Ministry of Defence Production",
+      "kind": "registration",
+      "logo_url": "/media/organizations/state-emblem-pakistan.png",
+      "notes": "State emblem of Pakistan, shown in the second registrations row in the logo's own colours.",
+      "sort_order": 8,
+      "is_colored": true,
+      "is_active": true
+    },
+    {
+      "id": "org-37",
+      "name": "Pakistan Navy",
+      "kind": "registration",
+      "logo_url": "/media/organizations/pakistan-navy.png",
+      "notes": "Logo shown in the second registrations row, in the logo's own colours.",
+      "sort_order": 9,
+      "is_colored": true,
+      "is_active": true
+    },
+    {
+      "id": "org-38",
+      "name": "Pakistan Air Force",
+      "kind": "registration",
+      "logo_url": "/media/organizations/paf.png",
+      "notes": "Logo shown in the second registrations row, in the logo's own colours.",
+      "sort_order": 10,
+      "is_colored": true,
+      "is_active": true
+    },
+    {
+      "id": "org-39",
+      "name": "Pakistan Aeronautical Complex, Kamra",
+      "kind": "registration",
+      "logo_url": "/media/organizations/kamra.png",
+      "notes": "Logo shown in the second registrations row, in the logo's own colours.",
+      "sort_order": 11,
+      "is_colored": true,
+      "is_active": true
+    },
+    {
+      "id": "org-40",
+      "name": "Heavy Industries Taxila",
+      "kind": "registration",
+      "logo_url": "/media/organizations/heavy-industries-taxila.png",
+      "notes": "Logo shown in the second registrations row, in the logo's own colours.",
+      "sort_order": 12,
+      "is_colored": true,
+      "is_active": true
+    },
+    {
+      "id": "org-42",
+      "name": "Karachi Shipyard & Engineering Works",
+      "kind": "registration",
+      "logo_url": "/media/organizations/karachi-shipyard.png",
+      "notes": "Logo shown in the second registrations row, in the logo's own colours.",
+      "sort_order": 13,
+      "is_colored": true,
+      "is_active": true
+    },
+    {
+      "id": "org-43",
+      "name": "ISO 9001 Certification",
+      "kind": "registration",
+      "logo_url": "/media/organizations/iso-9001-certified.png",
+      "notes": "Certification mark shown in the second registrations row, in the logo's own colours.",
+      "sort_order": 14,
+      "is_colored": true,
+      "is_active": true
+    },
+    {
       "id": "org-7",
       "name": "Government of the Punjab",
       "kind": "client",

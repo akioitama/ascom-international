@@ -886,9 +886,19 @@ ORGANIZATION_ROWS = [
     ("Pakistan Engineering Council", "registration", "/media/organizations/pec.jpg", "Crest shown on the previous site. The licence scan is not republished.", 1),
     ("Federal Board of Revenue", "registration", "/media/organizations/fbr.jpg", "Logo shown on the previous site.", 2),
     ("Punjab Revenue Authority", "registration", "/media/organizations/pra.jpg", "Logo shown on the previous site.", 3),
-    ("Lahore Chamber of Commerce & Industry", "registration", "/media/organizations/lcci.jpg", "Logo shown on the previous site. The membership certificate is not republished.", 4),
-    ("Pakistan Single Window", "registration", "/media/organizations/psw.jpg", "Logo shown on the previous site.", 5),
-    ("Excise, Taxation & Narcotics Control Department, Punjab", "registration", "/media/organizations/excise.jpg", "Logo shown on the previous site.", 6),
+    ("Khyber Pakhtunkhwa Revenue Authority", "registration", "/media/organizations/kpra.jpg", "Registration body (KPK NTN). Logo shown on the previous site.", 4),
+    ("Lahore Chamber of Commerce & Industry", "registration", "/media/organizations/lcci.jpg", "Logo shown on the previous site. The membership certificate is not republished.", 5),
+    ("Pakistan Single Window", "registration", "/media/organizations/psw.jpg", "Logo shown on the previous site.", 6),
+    ("Excise, Taxation & Narcotics Control Department, Punjab", "registration", "/media/organizations/excise.jpg", "Logo shown on the previous site.", 7),
+    # Second registrations row. `is_colored` keeps these logos in their own colours on the site,
+    # so they are not greyscaled until hover the way the logos above are.
+    ("Ministry of Defence Production", "registration", "/media/organizations/state-emblem-pakistan.png", "State emblem of Pakistan, shown in the second registrations row in the logo's own colours.", 8, True),
+    ("Pakistan Navy", "registration", "/media/organizations/pakistan-navy.png", "Logo shown in the second registrations row, in the logo's own colours.", 9, True),
+    ("Pakistan Air Force", "registration", "/media/organizations/paf.png", "Logo shown in the second registrations row, in the logo's own colours.", 10, True),
+    ("Pakistan Aeronautical Complex, Kamra", "registration", "/media/organizations/kamra.png", "Logo shown in the second registrations row, in the logo's own colours.", 11, True),
+    ("Heavy Industries Taxila", "registration", "/media/organizations/heavy-industries-taxila.png", "Logo shown in the second registrations row, in the logo's own colours.", 12, True),
+    ("Karachi Shipyard & Engineering Works", "registration", "/media/organizations/karachi-shipyard.png", "Logo shown in the second registrations row, in the logo's own colours.", 13, True),
+    ("ISO 9001 Certification", "registration", "/media/organizations/iso-9001-certified.png", "Certification mark shown in the second registrations row, in the logo's own colours.", 14, True),
     ("Government of the Punjab", "client", "/media/organizations/govt-punjab.jpg", "Logo shown under clients.", 1),
     ("Government of Sindh", "client", "/media/organizations/govt-sindh.jpg", "Logo shown under clients.", 2),
     ("Government of Khyber Pakhtunkhwa", "client", "/media/organizations/govt-kpk.jpg", "Logo shown under clients.", 3),
@@ -917,8 +927,12 @@ ORGANIZATION_ROWS = [
 
 def _org_rows():
     rows = []
-    for name, kind, logo, notes, order in ORGANIZATION_ROWS:
-        rows.append({"name": name, "kind": kind, "logo_url": logo, "notes": notes, "sort_order": order, "is_active": True})
+    for name, kind, logo, notes, order, *flags in ORGANIZATION_ROWS:
+        row = {"name": name, "kind": kind, "logo_url": logo, "notes": notes, "sort_order": order, "is_active": True}
+        if flags:
+            # Colour-preserved logos; the site renders these without the greyscale hover effect.
+            row["is_colored"] = bool(flags[0])
+        rows.append(row)
     return rows
 
 

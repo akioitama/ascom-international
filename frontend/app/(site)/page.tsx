@@ -65,6 +65,12 @@ export default function HomePage() {
   const reasons = highlights.filter((item) => item.group_key === "why").sort(byOrder);
   const clients = organizations.filter((item) => item.kind === "client");
   const registrations = organizations.filter((item) => item.kind === "registration");
+  // The first seven registration bodies keep the greyscale-to-colour hover treatment;
+  // the later additions are published in their own colours and never greyscaled.
+  const registrationRows = [
+    registrations.filter((item) => !item.is_colored),
+    registrations.filter((item) => item.is_colored),
+  ].filter((row) => row.length > 0);
   const [titleLead, titleRest] = splitTitle(settings.hero_title);
   const office = profile.head_office_address.split(",").slice(1, 3).join(",").trim();
   const facts = [
@@ -307,7 +313,16 @@ export default function HomePage() {
               <h3 className="eyebrow text-ink">Registrations</h3>
               <p className="text-sm text-muted lg:mt-1.5">{registrations.length} registration bodies</p>
             </div>
-            <LogoGrid items={registrations} cols={{ base: 4, sm: 4, xl: 7 }} className="sm:grid-cols-4 lg:col-span-9 xl:grid-cols-7" />
+            <div className="flex flex-col gap-px lg:col-span-9">
+              {registrationRows.map((row, index) => (
+                <LogoGrid
+                  key={index === 0 ? "registrations" : `registrations-${index}`}
+                  items={row}
+                  cols={{ base: 4, sm: 4, xl: 7 }}
+                  className="sm:grid-cols-4 xl:grid-cols-7"
+                />
+              ))}
+            </div>
           </div>
           <div className="mt-5 grid gap-4 lg:grid-cols-12 lg:gap-6">
             <div className="flex items-baseline gap-3 lg:col-span-3 lg:block">
@@ -371,7 +386,11 @@ function LogoGrid({ items, cols, className }: { items: HomePayload["organization
               src={item.logo_url}
               alt={item.name}
               loading="lazy"
-              className="h-7 w-full object-contain transition-[filter,opacity] duration-500 sm:h-9 lg:opacity-80 lg:grayscale lg:group-hover:opacity-100 lg:group-hover:grayscale-0"
+              className={cn(
+                "h-7 w-full object-contain transition-[filter,opacity] duration-500 sm:h-9",
+                // Colour-preserved logos stay in their own colours, without the hover treatment.
+                !item.is_colored && "lg:opacity-80 lg:grayscale lg:group-hover:opacity-100 lg:group-hover:grayscale-0",
+              )}
             />
           ) : (
             <span aria-hidden className="grid h-7 w-full place-items-center sm:h-9">

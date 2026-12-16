@@ -93,7 +93,15 @@ export type Industry = {
   seo_title?: string | null;
   seo_description?: string | null;
 };
-export type Organization = { id: string; name: string; kind: string; logo_url: string | null; notes: string | null };
+export type Organization = {
+  id: string;
+  name: string;
+  kind: string;
+  logo_url: string | null;
+  notes: string | null;
+  /** Logo is published in its own colours and is never greyscaled. */
+  is_colored?: boolean;
+};
 export type Resource = {
   id: string;
   slug: string;
