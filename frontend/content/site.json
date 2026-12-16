@@ -2360,15 +2360,15 @@
       },
       "images": [
         {
-          "id": "seed-corporation-1",
-          "url": "/media/projects/seed-corporation/01.jpg",
-          "alt": "Seed processing facility entrance and exterior wall.",
-          "is_company_photo": true
-        },
-        {
           "id": "seed-corporation-2",
           "url": "/media/projects/seed-corporation/02.jpg",
           "alt": "Punjab Seed Corporation Seed Processing Unit Bhalwal sign.",
+          "is_company_photo": true
+        },
+        {
+          "id": "seed-corporation-1",
+          "url": "/media/projects/seed-corporation/01.jpg",
+          "alt": "Seed processing facility entrance and exterior wall.",
           "is_company_photo": true
         },
         {
