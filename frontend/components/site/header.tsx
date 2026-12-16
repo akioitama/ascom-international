@@ -5,11 +5,10 @@ import Image from "next/image";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useEffect, useState } from "react";
-import { categoryIcon } from "@/lib/icons";
 import { cn, mediaUrl, numberWord, pad } from "@/lib/utils";
 
-type Item = { href: string; label: string; note?: string; image?: string | null; slug?: string };
-type MenuKey = "businesses" | "products" | "resources" | null;
+type Item = { href: string; label: string; note?: string; image?: string | null };
+type MenuKey = "businesses" | "resources" | null;
 
 const resources: Item[] = [
   { href: "/resources", label: "Resource centre", note: "Company documents and policies." },
@@ -20,13 +19,11 @@ export function Header({
   email,
   officeMap,
   divisions,
-  categories,
 }: {
   phone: string;
   email: string;
   officeMap: string;
   divisions: Item[];
-  categories: Item[];
 }) {
   const pathname = usePathname();
   const overlay = pathname === "/";
@@ -113,7 +110,7 @@ export function Header({
             />
           </Link>
 
-          {/* The nav needs room for its seven items beside two marks on the right, so it appears
+          {/* The nav needs room for its six items beside two marks on the right, so it appears
               from 1120px rather than 1024px; below that the burger menu takes over. */}
           <nav aria-label="Primary" className="hidden h-full items-stretch min-[1120px]:flex">
             <NavLink href="/" active={isActive("/")} onClick={close}>
@@ -160,35 +157,6 @@ export function Header({
                   <p className="mt-4 text-sm font-medium">{previewItem?.label}</p>
                   {previewItem?.note ? <p className="mt-1 line-clamp-3 text-sm leading-6 text-muted">{previewItem.note}</p> : null}
                 </div>
-              </div>
-            </MenuTrigger>
-            <MenuTrigger id="products" label="Products & Solutions" href="/products" menu={menu} setMenu={setMenu} active={isActive("/products")} onNavigate={close}>
-              <div className="shell grid grid-cols-12 gap-6 py-10">
-                <div className="col-span-3 flex flex-col">
-                  <p className="eyebrow text-muted">Products & Solutions</p>
-                  <p className="mt-4 max-w-[18ch] text-[1.6rem] font-medium leading-tight tracking-tight">
-                    The catalogue, <span className="text-ink/50">by category.</span>
-                  </p>
-                  <Link href="/products" onClick={close} className="group/link mt-auto inline-flex items-center gap-2 pt-8 text-sm font-medium text-blue">
-                    Full catalogue
-                    <ArrowRight className="h-4 w-4 transition-transform duration-500 ease-out-expo group-hover/link:translate-x-1" strokeWidth={1.75} aria-hidden />
-                  </Link>
-                </div>
-                <ul className="col-span-9 grid grid-cols-3 content-start gap-x-8">
-                  {categories.map((item) => {
-                    const Icon = categoryIcon(item.slug ?? "");
-                    return (
-                      <li key={item.href}>
-                        <Link href={item.href} onClick={close} className="group/item flex items-center gap-4 border-b border-line py-3.5">
-                          <span className="grid h-9 w-9 shrink-0 place-items-center border border-line text-blue transition-colors group-hover/item:border-blue group-hover/item:bg-blue group-hover/item:text-white">
-                            <Icon className="h-4 w-4" strokeWidth={1.5} aria-hidden />
-                          </span>
-                          <span className="text-[0.95rem] font-medium transition-colors group-hover/item:text-blue">{item.label}</span>
-                        </Link>
-                      </li>
-                    );
-                  })}
-                </ul>
               </div>
             </MenuTrigger>
             <NavLink href="/projects" active={isActive("/projects")} onClick={close}>
@@ -256,7 +224,6 @@ export function Header({
                   About Us
                 </MobileLink>
                 <MobileGroup label="Businesses" all={{ href: "/businesses", label: "All businesses" }} items={divisions} onClick={close} />
-                <MobileGroup label="Products & Solutions" all={{ href: "/products", label: "Full catalogue" }} items={categories} onClick={close} />
                 <MobileLink href="/projects" onClick={close} active={isActive("/projects")}>
                   Projects
                 </MobileLink>
