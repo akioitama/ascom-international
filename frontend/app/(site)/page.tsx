@@ -325,13 +325,16 @@ export default function HomePage() {
               <h3 className="eyebrow text-ink">Registrations</h3>
               <p className="text-sm text-muted lg:mt-1.5">{registrations.length} registration bodies</p>
             </div>
-            <div className="flex flex-col gap-px lg:col-span-9">
+            {/* One bordered stack: the two rows share a single hairline seam, the same 1px gap the
+                clients grid uses, instead of two separate borders meeting. */}
+            <div className="flex flex-col gap-px overflow-hidden rounded-[1px] border border-line bg-line lg:col-span-9">
               {registrationRows.map((row, index) => (
                 <LogoGrid
                   key={index === 0 ? "registrations" : `registrations-${index}`}
                   items={row}
                   cols={{ base: 4, sm: 4, xl: 7 }}
-                  className="sm:grid-cols-4 xl:grid-cols-7"
+                  className="auto-rows-fr border-0 sm:grid-cols-4 xl:grid-cols-7"
+                  bordered={false}
                 />
               ))}
             </div>
@@ -387,9 +390,19 @@ export default function HomePage() {
   );
 }
 
-function LogoGrid({ items, cols, className }: { items: HomePayload["organizations"]; cols: React.ComponentProps<typeof GridFill>["cols"]; className?: string }) {
+function LogoGrid({
+  items,
+  cols,
+  className,
+  bordered = true,
+}: {
+  items: HomePayload["organizations"];
+  cols: React.ComponentProps<typeof GridFill>["cols"];
+  className?: string;
+  bordered?: boolean;
+}) {
   return (
-    <ul className={cn("grid grid-cols-3 gap-px border border-line bg-line", className)}>
+    <ul className={cn("grid grid-cols-3 auto-rows-fr gap-px bg-line", bordered && "border border-line", className)}>
       {items.map((item) => (
         <li key={item.id} className="group flex min-h-[4.75rem] flex-col items-center justify-center gap-1.5 bg-white px-1.5 py-2.5 sm:min-h-[5.5rem] sm:px-2">
           {item.logo_url ? (
