@@ -39,11 +39,10 @@ export function PhotoSlideshow({ slides, interval = 6000 }: { slides: Slide[]; i
       onFocus={() => setFocused(true)}
       onBlur={() => setFocused(false)}
     >
-      {/* The collages are about 1.67 to 1 while the hero band is squarer, so they are cropped
-          (`object-cover`) rather than letterboxed: the image always fills the full hero width and
-          height with no navy gutters. `object-center` keeps the middle of each collage in view,
-          and the gentle scale below trims the sideways crop on wide screens instead of zooming
-          in further. */}
+      {/* The collages are about 2.94 to 1 (3497 x 1190), wider than the hero band, so they are
+          shown whole (`object-contain`) on the navy ground rather than cropped: nothing is
+          scaled up, so no part of a collage is cut off and no photo panel is magnified.
+          `object-center` keeps each collage centred in the band. */}
       {slides.map((slide, index) => (
         <div
           key={slide.src}
@@ -61,7 +60,7 @@ export function PhotoSlideshow({ slides, interval = 6000 }: { slides: Slide[]; i
             fill
             priority={index === 0}
             sizes="100vw"
-            className="object-cover object-center img-grade lg:scale-[1.14] xl:scale-[1.2]"
+            className="object-contain object-center img-grade"
           />
         </div>
       ))}

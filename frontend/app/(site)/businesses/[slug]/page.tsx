@@ -62,6 +62,9 @@ export default async function DivisionPage({ params }: { params: Promise<Params>
         alt={division.hero_caption || division.name}
         company={division.hero_is_company_photo}
         tall={slideshow}
+        // The Creative Solutions collages are shown whole rather than cropped, so the band uses
+        // `contain` and the navy ground behind the slideshow fills the space around them.
+        backdrop={slideshow ? "contain" : "cover"}
         background={
           slideshow ? (
             <PhotoSlideshow
