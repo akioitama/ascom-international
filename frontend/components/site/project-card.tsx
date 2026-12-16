@@ -1,9 +1,11 @@
-import { ArrowUpRight } from "lucide-react";
-import Link from "next/link";
 import { Photo } from "@/components/site/photo";
+import { ProjectPhoto } from "@/components/site/project-photo";
 import type { ProjectCard as Project } from "@/lib/types";
 import { cn } from "@/lib/utils";
 
+// A project as a fixed card. Nothing here navigates: the project's photographs are browsed in
+// place with the arrows inside the image area, and the title and summary sit under it exactly as
+// before. The card is not a link, so a click on the picture, title or summary does nothing.
 export function ProjectCard({
   project,
   index,
@@ -28,14 +30,14 @@ export function ProjectCard({
   const dark = tone === "dark";
   return (
     <article className={cn("group", className)}>
-      <Link href={`/projects/${project.slug}`} className="block">
+      <div className="block">
         <div className={cn("relative overflow-hidden", dark ? "bg-deep" : "bg-mist", ratio)}>
-          <Photo src={image ?? project.cover_image} alt={project.title} zoom sizes={sizes} priority={priority} className="absolute inset-0" />
-          <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-navy/45 via-navy/0 to-transparent opacity-0 transition-opacity duration-700 group-hover:opacity-100" />
+          {image ? (
+            <Photo src={image} alt={project.title} sizes={sizes} priority={priority} className="absolute inset-0" />
+          ) : (
+            <ProjectPhoto project={project} index={index} sizes={sizes} priority={priority} />
+          )}
           <div className={cn("pointer-events-none absolute inset-0 ring-1 ring-inset", dark ? "ring-white/10" : "ring-ink/[0.07]")} />
-          <span className="absolute bottom-4 right-4 grid h-11 w-11 translate-y-2 place-items-center bg-white text-ink opacity-0 transition-[opacity,transform] duration-500 ease-out-expo group-hover:translate-y-0 group-hover:opacity-100">
-            <ArrowUpRight className="h-5 w-5" strokeWidth={1.5} aria-hidden />
-          </span>
         </div>
         <div className="mt-5 grid gap-2.5">
           <div className={cn("eyebrow grid gap-1", dark ? "text-white/50" : "text-muted")}>
@@ -49,8 +51,8 @@ export function ProjectCard({
           </div>
           <h3
             className={cn(
-              "font-medium tracking-tight transition-colors duration-300",
-              dark ? "text-white group-hover:text-bright" : "group-hover:text-blue",
+              "font-medium tracking-tight",
+              dark ? "text-white" : "text-ink",
               size === "lg" ? "text-[1.9rem] leading-[1.08] md:text-[2.5rem]" : "text-[1.5rem] leading-[1.15]",
             )}
           >
@@ -58,7 +60,7 @@ export function ProjectCard({
           </h3>
           <p className={cn("max-w-xl", dark ? "text-white/60" : "text-muted", size === "lg" ? "text-base leading-7" : "text-sm leading-6")}>{project.summary}</p>
         </div>
-      </Link>
+      </div>
     </article>
   );
 }

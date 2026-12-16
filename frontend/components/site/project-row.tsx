@@ -1,10 +1,9 @@
 "use client";
 
-import { ArrowLeft, ArrowRight, ArrowUpRight, Image as ImageIcon } from "lucide-react";
+import { ArrowLeft, ArrowRight } from "lucide-react";
 import Link from "next/link";
 import { useCallback, useEffect, useRef, useState } from "react";
-import { Photo } from "@/components/site/photo";
-import { Plate } from "@/components/site/plate";
+import { ProjectPhoto } from "@/components/site/project-photo";
 import type { ProjectCard as Project } from "@/lib/types";
 import { cn, pad } from "@/lib/utils";
 
@@ -181,20 +180,18 @@ export function ProjectRow({
 function ProjectBrowseCard({ project, index, priority }: { project: Project; index: string; priority?: boolean }) {
   return (
     <article data-project-card className="w-[min(78vw,17.5rem)] shrink-0 sm:w-[19rem] lg:w-[21rem]">
-      <Link href={`/projects/${project.slug}`} className="group block">
+      <div className="group block">
         <div className="relative aspect-[16/10] overflow-hidden bg-mist">
-          <Photo
-            src={project.cover_image}
-            alt={project.title}
-            zoom
-            priority={priority}
+          <ProjectPhoto
+            project={project}
             sizes="(min-width: 1024px) 336px, (min-width: 640px) 304px, 78vw"
-            className="absolute inset-0"
-            fallback={<Plate icon={ImageIcon} label={project.division?.name} title={project.title} index={index} className="absolute inset-0" />}
+            priority={priority}
           />
-          <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-navy/70 via-navy/10 to-transparent opacity-80 transition-opacity duration-500 group-hover:opacity-95" />
+          <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-navy/70 via-navy/10 to-transparent opacity-80" />
           <div className="pointer-events-none absolute inset-0 ring-1 ring-inset ring-ink/[0.07]" />
-          <div className="absolute inset-x-0 bottom-0 flex items-end justify-between gap-3 p-4">
+          {/* The caption strip stays as it was, but no longer swallows clicks: the arrows under
+              it sit at the vertical centre and keep their own hit area. */}
+          <div className="pointer-events-none absolute inset-x-0 bottom-0 flex items-end justify-between gap-3 p-4">
             <div className="min-w-0">
               <p className="eyebrow text-white/55">
                 <span className="text-bright">{index}</span>
@@ -202,13 +199,10 @@ function ProjectBrowseCard({ project, index, priority }: { project: Project; ind
               </p>
               <h3 className="mt-2 text-[1.15rem] font-medium leading-snug tracking-tight text-white sm:text-[1.25rem]">{project.title}</h3>
             </div>
-            <span className="grid h-10 w-10 shrink-0 translate-y-1 place-items-center bg-white text-ink opacity-0 transition-[opacity,transform] duration-500 ease-out-expo group-hover:translate-y-0 group-hover:opacity-100">
-              <ArrowUpRight className="h-4 w-4" strokeWidth={1.5} aria-hidden />
-            </span>
           </div>
         </div>
-        <p className="mt-3 line-clamp-2 text-sm leading-6 text-muted transition-colors duration-300 group-hover:text-ink/70">{project.summary}</p>
-      </Link>
+        <p className="mt-3 line-clamp-2 text-sm leading-6 text-muted">{project.summary}</p>
+      </div>
     </article>
   );
 }
