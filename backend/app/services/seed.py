@@ -887,15 +887,16 @@ HIGHLIGHT_ROWS = [
 ]
 
 ORGANIZATION_ROWS = [
-    ("Pakistan Engineering Council", "registration", "/media/organizations/pec.jpg", "Crest shown on the previous site. The licence scan is not republished.", 1),
-    ("Federal Board of Revenue", "registration", "/media/organizations/fbr.jpg", "Logo shown on the previous site.", 2),
-    ("Punjab Revenue Authority", "registration", "/media/organizations/pra.jpg", "Logo shown on the previous site.", 3),
-    ("Khyber Pakhtunkhwa Revenue Authority", "registration", "/media/organizations/kpra.jpg", "Registration body (KPK NTN). Logo shown on the previous site.", 4),
-    ("Lahore Chamber of Commerce & Industry", "registration", "/media/organizations/lcci.jpg", "Logo shown on the previous site. The membership certificate is not republished.", 5),
-    ("Pakistan Single Window", "registration", "/media/organizations/psw.jpg", "Logo shown on the previous site.", 6),
-    ("Excise, Taxation & Narcotics Control Department, Punjab", "registration", "/media/organizations/excise.jpg", "Logo shown on the previous site.", 7),
-    # Second registrations row. `is_colored` keeps these logos in their own colours on the site,
-    # so they are not greyscaled until hover the way the logos above are.
+    # Every registration logo is published in its own colours, so the site never greyscales them.
+    # The first seven fill the first row and the rest the second, in sort order.
+    ("Pakistan Engineering Council", "registration", "/media/organizations/pec.jpg", "Crest shown in the logo's own colours. The licence scan is not republished.", 1, True),
+    ("Federal Board of Revenue", "registration", "/media/organizations/fbr.jpg", "Logo shown in the logo's own colours.", 2, True),
+    ("Punjab Revenue Authority", "registration", "/media/organizations/pra.jpg", "Logo shown in the logo's own colours.", 3, True),
+    ("Khyber Pakhtunkhwa Revenue Authority", "registration", "/media/organizations/kpra.jpg", "Registration body (KPK NTN). Logo shown in the logo's own colours.", 4, True),
+    ("Lahore Chamber of Commerce & Industry", "registration", "/media/organizations/lcci.jpg", "Logo shown in the logo's own colours. The membership certificate is not republished.", 5, True),
+    ("Pakistan Single Window", "registration", "/media/organizations/psw.jpg", "Logo shown in the logo's own colours.", 6, True),
+    ("Excise, Taxation & Narcotics Control Department, Punjab", "registration", "/media/organizations/excise.jpg", "Logo shown in the logo's own colours.", 7, True),
+    # Second registrations row, also in the logos' own colours.
     ("Ministry of Defence Production", "registration", "/media/organizations/state-emblem-pakistan.png", "State emblem of Pakistan, shown in the second registrations row in the logo's own colours.", 8, True),
     ("Pakistan Navy", "registration", "/media/organizations/pakistan-navy.png", "Logo shown in the second registrations row, in the logo's own colours.", 9, True),
     ("Pakistan Air Force", "registration", "/media/organizations/paf.png", "Logo shown in the second registrations row, in the logo's own colours.", 10, True),

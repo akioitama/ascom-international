@@ -2787,6 +2787,7 @@
       "logo_url": "/media/organizations/pec.jpg",
       "notes": "Registration body.",
       "sort_order": 1,
+      "is_colored": true,
       "is_active": true
     },
     {
@@ -2796,6 +2797,7 @@
       "logo_url": "/media/organizations/fbr.jpg",
       "notes": "Registration body.",
       "sort_order": 2,
+      "is_colored": true,
       "is_active": true
     },
     {
@@ -2805,6 +2807,7 @@
       "logo_url": "/media/organizations/pra.jpg",
       "notes": "Registration body.",
       "sort_order": 3,
+      "is_colored": true,
       "is_active": true
     },
     {
@@ -2814,6 +2817,7 @@
       "logo_url": "/media/organizations/kpra.jpg",
       "notes": "Registration body (KPK NTN).",
       "sort_order": 4,
+      "is_colored": true,
       "is_active": true
     },
     {
@@ -2823,6 +2827,7 @@
       "logo_url": "/media/organizations/lcci.jpg",
       "notes": "Registration body.",
       "sort_order": 5,
+      "is_colored": true,
       "is_active": true
     },
     {
@@ -2832,6 +2837,7 @@
       "logo_url": "/media/organizations/psw.jpg",
       "notes": "Registration body.",
       "sort_order": 6,
+      "is_colored": true,
       "is_active": true
     },
     {
@@ -2841,6 +2847,7 @@
       "logo_url": "/media/organizations/excise.jpg",
       "notes": "Registration body.",
       "sort_order": 7,
+      "is_colored": true,
       "is_active": true
     },
     {

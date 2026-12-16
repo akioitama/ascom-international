@@ -99,6 +99,8 @@ export type Organization = {
   kind: string;
   logo_url: string | null;
   notes: string | null;
+  /** Position within the organisation's kind, which sets the order logos are shown in. */
+  sort_order?: number;
   /** Logo is published in its own colours and is never greyscaled. */
   is_colored?: boolean;
 };

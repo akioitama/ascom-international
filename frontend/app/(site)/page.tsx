@@ -61,16 +61,14 @@ function reasonIcon(title: string): LucideIcon {
 
 export default function HomePage() {
   const { profile, settings, values, divisions, highlights, organizations, statistics } = getHome();
-  const byOrder = (a: { sort_order?: number }, b: { sort_order?: number }) => (a.sort_order ?? 0) - (b.sort_order ?? 0);
+  const byOrder = <T extends { sort_order?: number }>(a: T, b: T) => (a.sort_order ?? 0) - (b.sort_order ?? 0);
   const reasons = highlights.filter((item) => item.group_key === "why").sort(byOrder);
   const clients = organizations.filter((item) => item.kind === "client");
-  const registrations = organizations.filter((item) => item.kind === "registration");
-  // The first seven registration bodies keep the greyscale-to-colour hover treatment;
-  // the later additions are published in their own colours and never greyscaled.
-  const registrationRows = [
-    registrations.filter((item) => !item.is_colored),
-    registrations.filter((item) => item.is_colored),
-  ].filter((row) => row.length > 0);
+  const registrations = organizations.filter((item) => item.kind === "registration").sort(byOrder);
+  // The registrations sit in two balanced rows of seven, split by sort order. Row membership is
+  // independent of `is_colored`: every logo is shown in its own colours, so colour never decides
+  // which row a body lands in.
+  const registrationRows = [registrations.slice(0, 7), registrations.slice(7)].filter((row) => row.length > 0);
   const [titleLead, titleRest] = splitTitle(settings.hero_title);
   const office = profile.head_office_address.split(",").slice(1, 3).join(",").trim();
   const facts = [
@@ -402,7 +400,8 @@ function LogoGrid({ items, cols, className }: { items: HomePayload["organization
               loading="lazy"
               className={cn(
                 "h-7 w-full object-contain transition-[filter,opacity] duration-500 sm:h-9",
-                // Colour-preserved logos stay in their own colours, without the hover treatment.
+                // Logos published in their own colours stay coloured; the rest keep the
+                // greyscale-to-colour hover treatment.
                 !item.is_colored && "lg:opacity-80 lg:grayscale lg:group-hover:opacity-100 lg:group-hover:grayscale-0",
               )}
             />
