@@ -99,14 +99,21 @@ def _load(db: Session) -> None:
 
     settings_copy = {
         "hero_kicker": "ASCOM International · Lahore",
-        "hero_title": "Shaping What the World Sees.",
-        "hero_text": "From the first idea to the finished piece. ASCOM International, Lahore.",
+        "hero_title": "Securing Trade, Safeguarding Every Journey.",
+        "hero_text": "Signage, materials, equipment and road safety since 2018, with manufacturing, technology, construction and supply as part of the same company.",
+        "hero_intro": "ASCOM has worked in signage media since 2018, and that is only one part of the company. The same business also manufactures, fits out vehicles and takes on wider project work.",
         "intro_kicker": "The company",
-        "intro_title": "A Lahore company with more than one craft.",
+        "intro_title": "More Than Signage. A Diversified Business.",
+        # The company profile document's introduction, set out as three paragraphs for the
+        # homepage: what the company is, what it does for whom, and how it works with clients.
         "intro_body": (
-            "ASCOM has worked in signage media since 2018, and that is only one part of the company. "
-            "The same business also manufactures, fits out vehicles and takes on wider project work.\n\n"
-            "The pages that follow show those areas. They are examples of the work, not a closed list of everything ASCOM can be asked to do."
+            "ASCOM International is a diversified business organization providing reliable products, "
+            "services, and solutions across multiple industries.\n\n"
+            "With capabilities spanning manufacturing, construction, technology solutions, branding and "
+            "advertising, general order supplies, and military supplies, we serve private-sector "
+            "businesses, government departments, institutions, and corporate clients.\n\n"
+            "Our approach combines quality, innovation, operational efficiency, and dependable service "
+            "delivery to build lasting business relationships."
         ),
         "cta_title": "Have a Brief in Mind?",
         "cta_text": "Talk to the team about signage, branding, manufacturing or a construction requirement.",
@@ -332,7 +339,7 @@ DIVISION_ROWS = [
     },
     {
         "slug": "engineering",
-        "name": "Engineering",
+        "name": "Engineering Solutions",
         "summary": "Mechanical, civil, fabrication and infrastructure activities listed on the engineering page.",
         "body": (
             "ASCOM publishes an engineering page with a list of activities. That list is repeated below.\n\n"
@@ -358,7 +365,7 @@ DIVISION_ROWS = [
     },
     {
         "slug": "road-safety",
-        "name": "Road Safety",
+        "name": "Safety / Road Safety",
         "summary": "Traffic products and road signs listed under Creative Solutions.",
         "body": (
             "Road safety is not a separate page on the current website. It is a published part of Creative Solutions, in two lists: road safety products and road signs.\n\n"
@@ -372,7 +379,7 @@ DIVISION_ROWS = [
         "is_active": True,
         "show_in_navigation": True,
         "sort_order": 6,
-        "seo_title": "Road Safety",
+        "seo_title": "Safety / Road Safety",
         "seo_description": "Road safety products and road signs listed by ASCOM International.",
         "offerings": [
             ("Road safety products", "Cones, barriers, tapes, studs, speed breakers, mirrors, bollards and high-visibility gear."),

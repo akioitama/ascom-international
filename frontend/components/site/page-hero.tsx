@@ -36,8 +36,8 @@ export function PageHero({
   background?: React.ReactNode;
   // How a `background` supplied by the page fills its band. `cover` lets it fill the full hero,
   // which matters for artwork wider than the band (the Creative Solutions collages are about
-  // 2.22 to 1): the band keeps its own height and the artwork is cropped at the sides rather
-  // than leaving navy gutters. `contain` shows such artwork whole.
+  // 1.67 to 1, close to the band): the band keeps its own height and the artwork is cropped at
+  // the sides rather than leaving navy gutters. `contain` shows such artwork whole.
   backdrop?: "cover" | "contain";
   // `tall` keeps the cover band's copy clear of a tall image on desktop; the band itself stays
   // at the reading-friendly height.

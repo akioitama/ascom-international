@@ -4,7 +4,7 @@ INQUIRY_CATEGORIES = [
     "Manufacturing",
     "Creative Solutions",
     "Technology Solutions",
-    "Engineering",
+    "Engineering Solutions",
     "Road Safety",
     "Vehicle Customisation",
     "Products",

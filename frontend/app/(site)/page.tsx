@@ -81,6 +81,9 @@ export default function HomePage() {
     ...statistics.map((item) => ({ label: item.label, value: item.value })),
   ].filter((item) => item.value);
   const intro = paragraphs(settings.intro_body);
+  // The hero's additional introduction is its own supplied line: the company profile
+  // documents welcome, not a repeat of the company section's opening paragraph.
+  const heroIntro = paragraphs(settings.hero_intro)[0];
   return (
     <>
       <section className="relative isolate flex min-h-[88svh] flex-col overflow-hidden bg-navy text-white lg:min-h-[max(660px,88svh)]">
@@ -109,6 +112,9 @@ export default function HomePage() {
                 {titleRest ? <span className="block text-white/55">{titleRest}</span> : null}
               </h1>
               <p className="mt-5 max-w-xl animate-rise text-lead text-white/75 [animation-delay:240ms]">{settings.hero_text}</p>
+              {/* Supplied hero introduction. It sits under the supporting text in the same
+                  column and keeps the existing body type, stepped back one tone. */}
+              <p className="mt-3.5 max-w-xl animate-rise text-[0.9375rem] leading-6 text-white/60 [animation-delay:300ms]">{heroIntro}</p>
               <div className="mt-7 flex animate-rise flex-wrap gap-3 [animation-delay:360ms]">
                 <Button href="/businesses" variant="light" size="lg">
                   Explore Our Capabilities
@@ -181,7 +187,9 @@ export default function HomePage() {
                 <span className="text-blue">(01)</span>
                 <span>{settings.intro_kicker}</span>
               </p>
-              <h2 className="mt-3 max-w-[15ch] text-title font-medium">{settings.intro_title}</h2>
+              {/* The heading carries three sentences, so it wraps at three lines rather than
+                  stacking one word per line on narrow screens. The title scale is unchanged. */}
+              <h2 className="mt-3 max-w-[19ch] text-balance text-title font-medium">{settings.intro_title}</h2>
             </Reveal>
             <Reveal className="lg:col-span-7" delay={0.08}>
               <div className="border-t border-line pt-5">
@@ -190,16 +198,19 @@ export default function HomePage() {
                     {paragraph}
                   </p>
                 ))}
-                <div className="mt-3 flex flex-col gap-4 sm:flex-row sm:items-center sm:gap-6">
-                  <Button href="/about" variant="line" className="shrink-0 self-start sm:order-first sm:self-center">
+                {/* The profile introduction runs to three paragraphs, so the action sits with
+                    the opening paragraph and the supporting paragraphs keep the full column
+                    width. The button and type styles are unchanged. */}
+                <div className="mt-3">
+                  <Button href="/about" variant="line" className="shrink-0 self-start">
                     Read More
                   </Button>
-                  {intro.slice(1).map((paragraph) => (
-                    <p key={paragraph.slice(0, 40)} className="max-w-[52ch] text-[0.9375rem] leading-[1.6] text-muted sm:translate-y-1">
-                      {paragraph}
-                    </p>
-                  ))}
                 </div>
+                {intro.slice(1).map((paragraph) => (
+                  <p key={paragraph.slice(0, 40)} className="mt-4 max-w-[62ch] text-[0.9375rem] leading-[1.6] text-muted">
+                    {paragraph}
+                  </p>
+                ))}
               </div>
             </Reveal>
           </div>

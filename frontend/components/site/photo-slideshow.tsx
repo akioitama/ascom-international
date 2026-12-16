@@ -39,7 +39,7 @@ export function PhotoSlideshow({ slides, interval = 6000 }: { slides: Slide[]; i
       onFocus={() => setFocused(true)}
       onBlur={() => setFocused(false)}
     >
-      {/* The collages are about 2.22 to 1 while the hero band is squarer, so they are cropped
+      {/* The collages are about 1.67 to 1 while the hero band is squarer, so they are cropped
           (`object-cover`) rather than letterboxed: the image always fills the full hero width and
           height with no navy gutters. `object-center` keeps the middle of each collage in view,
           and the gentle scale below trims the sideways crop on wide screens instead of zooming

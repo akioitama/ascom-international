@@ -29,9 +29,10 @@
     "hero_kicker": "ASCOM International · Lahore",
     "hero_title": "Securing Trade, Safeguarding Every Journey.",
     "hero_text": "Signage, materials, equipment and road safety since 2018, with manufacturing, technology, construction and supply as part of the same company.",
+    "hero_intro": "ASCOM has worked in signage media since 2018, and that is only one part of the company. The same business also manufactures, fits out vehicles and takes on wider project work.",
     "intro_kicker": "The company",
-    "intro_title": "A Lahore company with more than one craft.",
-    "intro_body": "ASCOM has worked in signage media since 2018, and that is only one part of the company. The same business also manufactures, fits out vehicles and takes on wider project work.\n\nExplore these services and more",
+    "intro_title": "More Than Signage. A Diversified Business.",
+    "intro_body": "ASCOM International is a diversified business organization providing reliable products, services, and solutions across multiple industries.\n\nWith capabilities spanning manufacturing, construction, technology solutions, branding and advertising, general order supplies, and military supplies, we serve private-sector businesses, government departments, institutions, and corporate clients.\n\nOur approach combines quality, innovation, operational efficiency, and dependable service delivery to build lasting business relationships.",
     "cta_title": "Have a Brief in Mind?",
     "cta_text": "Talk to the team about signage, branding, manufacturing or a construction requirement.",
     "organization_note": "Public bodies ASCOM is registered with, and the government departments, institutions and companies it has worked for."
@@ -443,7 +444,7 @@
     },
     {
       "slug": "engineering",
-      "name": "Engineering",
+      "name": "Engineering Solutions",
       "summary": "Mechanical, civil, fabrication and infrastructure work.",
       "body": "Engineering covers mechanical and HVAC work, fabrication and erection, civil works, infrastructure utilities, and road and security products.\n\nMuch of this work overlaps with manufacturing, construction and road safety.",
       "hero_image": "/media/projects/water-trailer/04.jpg",
@@ -452,7 +453,7 @@
       "is_active": true,
       "show_in_navigation": true,
       "sort_order": 6,
-      "seo_title": "Engineering",
+      "seo_title": "Engineering Solutions",
       "seo_description": "Mechanical, civil, fabrication and infrastructure engineering by ASCOM International.",
       "id": "engineering",
       "offerings": [
@@ -485,7 +486,7 @@
     },
     {
       "slug": "safety",
-      "name": "Safety",
+      "name": "Safety / Road Safety",
       "summary": "Road safety products and road signs, plus fire detection, alarm systems and firefighting equipment.",
       "body": "Safety covers two areas: road safety and fire safety.\n\nRoad safety comes in two ranges: road safety products and road signs. Products include traffic cones, safety barriers, reflective tapes, road studs (cat eyes), speed breakers, convex mirrors, safety bollards and high-visibility gear.\n\nSigns include regulatory signs, warning signs, directional signage, reflective sign boards, custom road signs, highway signage, and urban and industrial sign systems.\n\nFire safety covers fire alarm and fire safety work: early detection, control panels, manual call points, alarm sounders, installation, commissioning and maintenance.\n\nThe range also includes smoke detectors, heat detectors, repeater panels, alarm accessories, fire-resistant cable and fire safety signage, for commercial, industrial and institutional projects.\n\nASCOM has also delivered fire crash trucks, mobile foam units and firefighting cylinders.\n\nContact the team for sizes, standards, reflective grades and system requirements.",
       "hero_image": "/media/projects/fire-crash-truck/04.jpg",
@@ -494,7 +495,7 @@
       "is_active": true,
       "show_in_navigation": true,
       "sort_order": 7,
-      "seo_title": "Safety",
+      "seo_title": "Safety / Road Safety",
       "seo_description": "Road safety products, road signs and fire safety systems from ASCOM International.",
       "id": "safety",
       "offerings": [
