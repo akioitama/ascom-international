@@ -100,7 +100,7 @@ def _load(db: Session) -> None:
     settings_copy = {
         "hero_kicker": "ASCOM International · Lahore",
         "hero_title": "Delivering Excellence Across Industries.",
-        "hero_text": "Professional, corporate, and representative of manufacturing, construction, technology, supplies, defence and signage.",
+        "hero_text": "",
         "hero_intro": "",
         "intro_kicker": "The company",
         "intro_title": "More Than Signage. A Diversified Business.",

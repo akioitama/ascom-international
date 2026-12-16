@@ -109,7 +109,11 @@ export default function HomePage() {
                 <span className="block">{titleLead}</span>
                 {titleRest ? <span className="block text-white/55">{titleRest}</span> : null}
               </h1>
-              <p className="mt-5 max-w-xl animate-rise text-lead text-white/75 [animation-delay:240ms]">{settings.hero_text}</p>
+              {/* Supporting line under the title. Rendered only when supplied, so the hero can
+                  run on the title (and any hero introduction) alone without an empty paragraph. */}
+              {settings.hero_text ? (
+                <p className="mt-5 max-w-xl animate-rise text-lead text-white/75 [animation-delay:240ms]">{settings.hero_text}</p>
+              ) : null}
               {/* Supplied hero introduction. It sits under the supporting text in the same
                   column and keeps the existing body type, stepped back one tone. Rendered only
                   when supplied, so the hero can run on the title and supporting line alone. */}

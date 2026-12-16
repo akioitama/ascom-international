@@ -87,7 +87,10 @@ const measure = `
     const hero = document.querySelector('section');
     const h1 = hero.querySelector('h1');
     const lead = hero.querySelector('p.text-lead');
-    const intro = lead.nextElementSibling;
+    // The supporting line is optional: when it is not supplied, on narrow screens the hero
+    // introduction is the last text block in the copy column, so it stands in; on wide screens
+    // that introduction moves into the side facts, and the title is the last text block.
+    const lastText = hero.querySelector('p.text-lead') || hero.querySelector('p[class~="text-[0.9375rem]"]') || h1;
     const buttons = hero.querySelector('div.mt-7');
     const sideFacts = hero.querySelector('dl');
     const nav = hero.querySelector('nav');
@@ -97,15 +100,17 @@ const measure = `
     const overlaps = (a, b) => !!(a && b) && a.left < b.right && b.left < a.right && a.top < b.bottom && b.top < a.bottom;
     return {
       heroHeight: Math.round(heroRect.height),
-      viewport: window.innerHeight,
-      heroTextFits: box(intro).bottom <= box(nav).top,
-      gapToButtons: box(buttons).top - box(intro).bottom,
+      heroTextFits: box(lastText).bottom <= box(nav).top,
+      gapToButtons: box(buttons).top - box(lastText).bottom,
       h1: { right: box(h1).right, fontSize: getComputedStyle(h1).fontSize, lines: lines(h1) },
-      lead: { fontSize: getComputedStyle(lead).fontSize, lines: lines(lead) },
-      intro: { fontSize: getComputedStyle(intro).fontSize, colour: getComputedStyle(intro).color, lines: lines(intro) },
+      viewport: window.innerHeight,
+      lead: lead ? { fontSize: getComputedStyle(lead).fontSize, lines: lines(lead) } : null,
+      lastText: { tag: lastText.tagName.toLowerCase(), fontSize: getComputedStyle(lastText).fontSize, lines: lines(lastText) },
+      intro: lastText === h1 ? null : { tag: lastText.tagName.toLowerCase(), colour: getComputedStyle(lastText).color, fontSize: getComputedStyle(lastText).fontSize, lines: lines(lastText) },
       textColumnOverlapsFacts: overlaps(box(buttons), box(sideFacts)),
       factsVisible: !!sideFacts && sideFacts.getBoundingClientRect().width > 0,
       h1Overflow: box(h1).right - Math.round(heroRect.right),
+      lastTextOverflow: box(lastText).right - Math.round(heroRect.right),
       introSectionHeight: Math.round(introSection.getBoundingClientRect().height),
       introH2: { fontSize: getComputedStyle(introH2).fontSize, lines: lines(introH2) },
       introParagraphs: Array.from(introSection.querySelectorAll('p')).map((p) => ({ len: p.textContent.length, lines: lines(p) })),
@@ -143,8 +148,8 @@ console.log(`page problems: ${JSON.stringify([...new Set(problems)])}`);
 for (const entry of report) {
   console.log(`\n=== ${entry.view} (${entry.width}px) hero=${entry.heroHeight}px viewport=${entry.viewport} textFits=${entry.heroTextFits} gapToButtons=${entry.gapToButtons} overlapFacts=${entry.textColumnOverlapsFacts} factsVisible=${entry.factsVisible} hOverflow=${entry.horizontalOverflow}`);
   console.log(`  h1    ${entry.h1.fontSize} lines=${entry.h1.lines} rightOverflow=${entry.h1Overflow}`);
-  console.log(`  lead  ${entry.lead.fontSize} lines=${entry.lead.lines}`);
-  console.log(`  intro ${entry.intro.fontSize} lines=${entry.intro.lines} colour=${entry.intro.colour}`);
+  console.log(`  lead  ${entry.lead ? `${entry.lead.fontSize} lines=${entry.lead.lines}` : "not supplied"}`);
+  console.log(`  last  ${entry.lastText.tag} ${entry.lastText.fontSize} lines=${entry.lastText.lines} overflow=${entry.lastTextOverflow} intro=${entry.intro ? `${entry.intro.colour} lines=${entry.intro.lines}` : "not supplied"}`);
   console.log(`  h2    ${entry.introH2.fontSize} lines=${entry.introH2.lines}`);
   console.log(`  paragraphs: ${JSON.stringify(entry.introParagraphs)}`);
 }

@@ -13,7 +13,7 @@ URL = sys.argv[1] if len(sys.argv) > 1 else "http://localhost:3123/"
 
 EXPECTED = {
     "hero_title": "Delivering Excellence Across Industries.",
-    "hero_text": "Professional, corporate, and representative of manufacturing, construction, technology, supplies, defence and signage.",
+    "hero_text": "",
     "hero_intro": "",
     "intro_title": "More Than Signage. A Diversified Business.",
     "intro_p1": "ASCOM International is a diversified business organization offering solutions across manufacturing, construction, technology, signage, and general and military supplies.",
