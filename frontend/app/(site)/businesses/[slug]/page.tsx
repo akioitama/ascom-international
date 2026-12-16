@@ -134,18 +134,13 @@ export default async function DivisionPage({ params }: { params: Promise<Params>
             <Reveal>
               <SectionHeading index="03" label="Related projects" title="Related work" action={{ href: `/projects?division=${division.slug}`, label: "All related projects" }} />
             </Reveal>
-            {/* One to four cards to a row, wrapping onto further rows beyond that: a business with
-                nine projects runs three rows of up to four on desktop. Gaps are unchanged, and each
-                card keeps its own photograph arrows, so browsing stays inside the card. */}
-            <ul className="mt-16 grid gap-x-6 gap-y-14 md:grid-cols-2 lg:mt-20 lg:grid-cols-4">
+            <div className="mt-16 grid gap-x-6 gap-y-14 md:grid-cols-2 lg:mt-20">
               {projects.map((project, index) => (
-                <li key={project.slug}>
-                  <Reveal delay={(index % 2) * 0.08}>
-                    <ProjectCard project={project} index={pad(index + 1)} ratio="aspect-[16/10]" sizes="(min-width: 1024px) 24vw, (min-width: 768px) 45vw, 100vw" />
-                  </Reveal>
-                </li>
+                <Reveal key={project.slug} delay={(index % 2) * 0.08}>
+                  <ProjectCard project={project} index={pad(index + 1)} ratio="aspect-[16/10]" sizes="(min-width: 768px) 45vw, 100vw" />
+                </Reveal>
               ))}
-            </ul>
+            </div>
           </div>
         </section>
       ) : null}
