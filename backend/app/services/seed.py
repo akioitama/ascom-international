@@ -104,16 +104,13 @@ def _load(db: Session) -> None:
         "hero_intro": "",
         "intro_kicker": "The company",
         "intro_title": "More Than Signage. A Diversified Business.",
-        # The company profile document's introduction, set out as three paragraphs for the
-        # homepage: what the company is, what it does for whom, and how it works with clients.
+        # The company introduction for the homepage, in two paragraphs: what the company is,
+        # and the record it has built with government clients since 2018.
         "intro_body": (
-            "ASCOM International is a diversified business organization providing reliable products, "
-            "services, and solutions across multiple industries.\n\n"
-            "With capabilities spanning manufacturing, construction, technology solutions, branding and "
-            "advertising, general order supplies, and military supplies, we serve private-sector "
-            "businesses, government departments, institutions, and corporate clients.\n\n"
-            "Our approach combines quality, innovation, operational efficiency, and dependable service "
-            "delivery to build lasting business relationships."
+            "ASCOM International is a diversified business organization offering solutions across "
+            "manufacturing, construction, technology, signage, and general and military supplies.\n\n"
+            "Since 2018, we have served government clients with a commitment to quality, "
+            "reliability, and excellence."
         ),
         "cta_title": "Have a Brief in Mind?",
         "cta_text": "Talk to the team about signage, branding, manufacturing or a construction requirement.",

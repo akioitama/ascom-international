@@ -16,9 +16,8 @@ EXPECTED = {
     "hero_text": "Professional, corporate, and representative of manufacturing, construction, technology, supplies, defence and signage.",
     "hero_intro": "",
     "intro_title": "More Than Signage. A Diversified Business.",
-    "intro_p1": "ASCOM International is a diversified business organization providing reliable products, services, and solutions across multiple industries.",
-    "intro_p2": "With capabilities spanning manufacturing, construction, technology solutions, branding and advertising, general order supplies, and military supplies, we serve private-sector businesses, government departments, institutions, and corporate clients.",
-    "intro_p3": "Our approach combines quality, innovation, operational efficiency, and dependable service delivery to build lasting business relationships.",
+    "intro_p1": "ASCOM International is a diversified business organization offering solutions across manufacturing, construction, technology, signage, and general and military supplies.",
+    "intro_p2": "Since 2018, we have served government clients with a commitment to quality, reliability, and excellence.",
 }
 
 
@@ -49,7 +48,7 @@ def main() -> int:
     body = html[section_start : html.find("Why work with ASCOM", section_start)]
     paragraphs = [text_of(body) for body in re.findall(r"<p[^>]*>(.*?)</p>", body, re.S)]
     paragraphs = [p for p in paragraphs if p and not p.startswith("The company")]
-    for index, key in enumerate(("intro_p1", "intro_p2", "intro_p3")):
+    for index, key in enumerate(["intro_p1", "intro_p2"]):
         found[key] = paragraphs[index] if index < len(paragraphs) else ""
 
     ok = True

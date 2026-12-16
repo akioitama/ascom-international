@@ -201,8 +201,8 @@ export default function HomePage() {
                     {paragraph}
                   </p>
                 ))}
-                {/* The profile introduction runs to three paragraphs, so the action sits with
-                    the opening paragraph and the supporting paragraphs keep the full column
+                {/* The introduction opens with the company's own summary, so the action sits with
+                    the opening paragraph and any supporting paragraphs keep the full column
                     width. The button and type styles are unchanged. */}
                 <div className="mt-3">
                   <Button href="/about" variant="line" className="shrink-0 self-start">
