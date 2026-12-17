@@ -2,12 +2,9 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { ArrowLeft, ArrowRight } from "lucide-react";
-import { GridFill } from "@/components/site/grid-fill";
 import { PhotoSlideshow } from "@/components/site/photo-slideshow";
 import { InquiryBand } from "@/components/site/inquiry-band";
 import { PageHero } from "@/components/site/page-hero";
-import { ProductCard } from "@/components/site/product-card";
-import { ProductRows } from "@/components/site/product-rows";
 import { ProjectCard } from "@/components/site/project-card";
 import { Prose } from "@/components/site/prose";
 import { Reveal } from "@/components/site/reveal";
@@ -44,7 +41,6 @@ export default async function DivisionPage({ params }: { params: Promise<Params>
   const previous = divisions[(position - 1 + divisions.length) % divisions.length];
   const next = divisions[(position + 1) % divisions.length];
   const products = getProducts({ division: slug });
-  const catalogue = getProducts();
   const offerings = division.offerings ?? [];
   const projects = division.projects ?? [];
   const heroSlides = slug === "creative-solutions" ? CREATIVE_HERO_SLIDES : division.hero_image ? [division.hero_image] : [];
@@ -141,35 +137,6 @@ export default async function DivisionPage({ params }: { params: Promise<Params>
                 </Reveal>
               ))}
             </div>
-          </div>
-        </section>
-      ) : null}
-
-      {products.length > 0 ? (
-        <section className="border-t border-line bg-white">
-          <div className="shell py-24 lg:py-32">
-            <Reveal>
-              <SectionHeading
-                index={projects.length > 0 ? "04" : "03"}
-                label="Products & solutions"
-                title="From the catalogue"
-                action={{ href: `/products?division=${division.slug}`, label: `All ${products.length} items` }}
-              />
-            </Reveal>
-            {products.length < 3 ? (
-              <div className="mt-16 lg:mt-20">
-                <ProductRows products={products} numbers={Object.fromEntries(catalogue.map((item, index) => [item.slug, index + 1]))} />
-              </div>
-            ) : (
-              <ul className="mt-16 grid gap-px border border-line bg-line sm:grid-cols-2 lg:mt-20 lg:grid-cols-4">
-                {products.slice(0, 4).map((product) => (
-                  <li key={product.slug}>
-                    <ProductCard product={product} index={catalogue.findIndex((item) => item.slug === product.slug) + 1} />
-                  </li>
-                ))}
-                <GridFill count={Math.min(products.length, 4)} cols={{ sm: 2, lg: 4 }} />
-              </ul>
-            )}
           </div>
         </section>
       ) : null}
