@@ -58,11 +58,23 @@ GALLERIES: dict[str, list[tuple[str, str]]] = {
         (BASE + "WhatsApp-Image-2025-05-02-at-2.39.11-AM.jpeg", "Vehicle back body detail from ASCOM's published project gallery."),
         (BASE + "WhatsApp-Image-2025-05-02-at-2.39.10-AM.jpeg", "Further vehicle back body photograph published by ASCOM."),
     ],
+    # Supplied as originals and stored unchanged as /media/projects/wildlife-vehicle-branding/{n}.jpg.
+    # The livery photographs lead, then the fleet, the motorcycles and the branded cabin.
     "wildlife-vehicle-branding": [
-        (BASE + "WhatsApp-Image-2025-05-02-at-2.37.04-AM-8.jpeg", "Wildlife Rangers vehicles after painting and branding, from ASCOM's published project photographs."),
-        (BASE + "WhatsApp-Image-2025-05-02-at-2.37.04-AM.jpeg", "Wildlife Rangers vehicle livery from ASCOM's published project gallery."),
-        (BASE + "WhatsApp-Image-2025-05-02-at-2.37.04-AM-4.jpeg", "Wildlife Rangers door branding from ASCOM's published project gallery."),
-        (BASE + "WhatsApp-Image-2025-05-02-at-2.37.04-AM-1.jpeg", "Further Wildlife Rangers vehicle photograph published by ASCOM."),
+        (LOCAL, "Wildlife Rangers pickup in olive green, with the deer and fish artwork and the Wildlife Rangers logo along the side."),
+        (LOCAL, "Three Wildlife Rangers pickups, showing the orange bonnet branding and the wildlife artwork on the doors."),
+        (LOCAL, "Line of Wildlife Rangers pickups with the orange Wildlife Rangers lettering on the doors, parked under trees."),
+        (LOCAL, "Wildlife Rangers pickups in a row, the nearest carrying the bonnet decal and the side livery."),
+        (LOCAL, "Wildlife Rangers pickups lined up nose to tail, two carrying the orange bonnet lettering."),
+        (LOCAL, "Long line of olive green Wildlife Rangers pickups parked in a compound."),
+        (LOCAL, "Wildlife Rangers pickups in a long row along a park road, with a further row on the opposite side."),
+        (LOCAL, "Row of olive green Wildlife Rangers pickups, the nearest with its front end toward the camera."),
+        (LOCAL, "Rear of a Wildlife Rangers pickup: the branded tailgate carries the helpline number 1107, p.wpl.gop.pk and the social handles beside the open, glazed canopy."),
+        (LOCAL, "Honda 125 dispatch motorcycles in Wildlife Rangers green, with the helpline number 1107 on the fuel tank."),
+        (LOCAL, "Rows of Wildlife Rangers dispatch motorcycles parked beside a workshop, seats still under protective wrap."),
+        (LOCAL, "Row of Wildlife Rangers motorcycles, showing the wrapped seats and the Wildlife Helpline 1107 tank decals."),
+        (LOCAL, "Seats of the Wildlife Rangers pickup's canopy, still in protective wrap."),
+        (LOCAL, "Inside the branded canopy on the Wildlife Rangers pickup, with the bench seats either side and the glazed rear window."),
     ],
     # Supplied as originals and stored unchanged as /media/projects/zameen-head-office-signage/{n}.jpg.
     # The source list, not a URL, drives the gallery; the url field is unused for these.
