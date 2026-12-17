@@ -45,7 +45,6 @@ GALLERIES: dict[str, list[tuple[str, str]]] = {
     ],
     "cycle-boats": [
         (BASE + "WhatsApp-Image-2025-05-02-at-2.34.12-AM.jpeg", "Cycle boats from ASCOM's published project gallery."),
-        (BASE + "WhatsApp-Image-2025-05-02-at-2.34.05-AM-1.jpeg", "Cycle boats at a lake, from ASCOM's published project photographs."),
         (BASE + "WhatsApp-Image-2025-05-02-at-2.34.05-AM.jpeg", "Cycle boat frames from ASCOM's published project gallery."),
         (BASE + "WhatsApp-Image-2025-05-02-at-2.34.04-AM.jpeg", "Further cycle boat photograph from ASCOM's published project gallery."),
     ],

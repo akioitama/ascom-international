@@ -118,7 +118,7 @@ const shown = async (label) => {
   return value;
 };
 
-// 1. The Projects listing, loaded as the first page, walked through all four frames and back.
+// 1. The Projects listing, loaded as the first page, walked through all three frames and back.
 await send("Page.navigate", { url: base + "/projects" });
 await waitForCard();
 // Real mouse presses on the arrows, which reach React where a script click does not.
@@ -153,7 +153,7 @@ for (let attempt = 1; attempt <= 12; attempt++) {
 
 console.log("== /projects: Cycle boats ==");
 const walk = [await shown("initial")];
-for (let step = 1; step <= 4; step++) {
+for (let step = 1; step <= 3; step++) {
   await press("Next");
   walk.push(await shown(`Next #${step}`));
 }
@@ -161,8 +161,8 @@ for (let step = 1; step <= 2; step++) {
   await press("Previous");
   await shown(`Previous #${step}`);
 }
-const four = walk.slice(0, 4);
-console.log(`  four frames, four distinct photographs: ${new Set(four.map((item) => item.sha256)).size === 4 ? "yes" : "NO"}`);
+const three = walk.slice(0, 3);
+console.log(`  three frames, three distinct photographs: ${new Set(three.map((item) => item.sha256)).size === 3 ? "yes" : "NO"}`);
 
 // 2. The markup the server sends, so the first frame is known before any script runs. Each card is
 //    split on data-project-card and the one whose markup carries the project title and a cycle boats
