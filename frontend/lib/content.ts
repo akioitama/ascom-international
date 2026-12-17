@@ -1,5 +1,5 @@
 import site from "@/content/site.json";
-import type { Category, Company, Division, Highlight, HomePayload, Industry, Job, Organization, ProductCard, ProjectCard, Resource, Value } from "@/lib/types";
+import type { Category, Company, Division, Highlight, HomePayload, Job, Organization, ProductCard, ProjectCard, Resource, Value } from "@/lib/types";
 
 type RawDivision = Division & { offerings: { id: string; title: string; description: string }[]; is_active: boolean };
 type RawProduct = ProductCard & {
@@ -20,7 +20,6 @@ const data = site as unknown as {
   categories: Category[];
   products: RawProduct[];
   projects: RawProject[];
-  industries: Industry[];
   highlights: Highlight[];
   organizations: Organization[];
   resources: Resource[];
@@ -87,14 +86,6 @@ export function getProject(slug: string) {
   return { ...projectCard(project), products };
 }
 
-export function getIndustries() {
-  return data.industries;
-}
-
-export function getIndustry(slug: string) {
-  return data.industries.find((item) => item.slug === slug) ?? null;
-}
-
 export function getResources(category?: string) {
   return data.resources.filter((item) => (category ? item.category === category : true));
 }
@@ -119,7 +110,6 @@ export function getHome(): HomePayload {
     divisions: getDivisions(),
     highlights: data.highlights,
     projects: data.projects.filter((item) => item.is_featured).map(projectCard),
-    industries: data.industries,
     organizations: data.organizations,
     statistics: [],
   };

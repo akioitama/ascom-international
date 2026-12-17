@@ -12,7 +12,6 @@ from app.models import (
     Division,
     DivisionOffering,
     Highlight,
-    Industry,
     Organization,
     Product,
     ProductCategory,
@@ -145,8 +144,6 @@ def _load(db: Session) -> None:
     projects = {item["slug"]: _project(db, item, divisions) for item in PROJECT_ROWS}
     for item in PRODUCT_ROWS:
         _product(db, item, categories, divisions, projects)
-    for item in INDUSTRY_ROWS:
-        _industry(db, item)
     for item in HIGHLIGHT_ROWS:
         db.add(Highlight(**item))
     for item in ORGANIZATION_ROWS:
@@ -212,10 +209,6 @@ def _product(db: Session, item: dict, categories, divisions, projects) -> None:
     for slug in project_slugs:
         product.projects.append(projects[slug])
     db.add(product)
-
-
-def _industry(db: Session, item: dict) -> None:
-    db.add(Industry(**item))
 
 
 DIVISION_ROWS = [
@@ -798,78 +791,6 @@ for _slug, _name, _text in _TECH:
 for index, row in enumerate(PRODUCT_ROWS, start=1):
     row["sort_order"] = index
 
-INDUSTRY_ROWS = [
-    {
-        "slug": "infrastructure",
-        "name": "Infrastructure",
-        "summary": "Construction categories, plus a published prefabricated site at Sundar Industrial Estate.",
-        "body": "ASCOM lists highways and motorways, flyovers and bridges, buildings, power and energy, dams and airports. The documented construction project is the prefabricated site at Sundar Industrial Estate.",
-        "image": "/media/projects/sundar-prefabricated-site/01.jpg",
-        "image_caption": "Published photograph from the Sundar prefabricated site.",
-        "image_is_company_photo": True,
-        "sort_order": 1,
-    },
-    {
-        "slug": "government-and-public-sector",
-        "name": "Government and public sector",
-        "summary": "Project pages name DGP Army, the Tourism Development Corporation of Punjab, and the Wildlife and Parks Department.",
-        "body": "Those three names are written on project pages. Other government marks appear in the logo wall of the previous website. A logo alone is not described here as a contract.",
-        "image": "/media/projects/fire-crash-truck/01.jpg",
-        "image_caption": "Published fire crash truck photograph. The project page names DGP Army.",
-        "image_is_company_photo": True,
-        "sort_order": 2,
-    },
-    {
-        "slug": "industrial-manufacturing",
-        "name": "Industrial manufacturing",
-        "summary": "Metal, plastic and electrical goods from the Sundar factory, including cylinders and fabricated equipment.",
-        "body": "Manufacturing capabilities are published as an in-house process list. Project photography shows cylinders, foam units, trailers and vehicle bodies.",
-        "image": "/media/projects/firefighting-cylinders/01.jpg",
-        "image_caption": "Published photograph of firefighting cylinders.",
-        "image_is_company_photo": True,
-        "sort_order": 3,
-    },
-    {
-        "slug": "emergency-and-fire-safety",
-        "name": "Emergency and fire safety",
-        "summary": "Fire crash trucks, mobile foam units and firefighting cylinders.",
-        "body": "These three are published projects. The truck and foam unit pages name DGP Army. Specifications beyond the project sentences are not published.",
-        "image": "/media/projects/mobile-foam-unit/01.jpg",
-        "image_caption": "Published photograph of mobile foam units.",
-        "image_is_company_photo": True,
-        "sort_order": 4,
-    },
-    {
-        "slug": "transportation",
-        "name": "Transportation",
-        "summary": "Road signs, road-safety products, and the highway category on the construction page.",
-        "body": "Transportation work that is actually described is the road-sign list, the road-safety product list, and the highway and motorway construction category. Named road contracts are not published.",
-        "image": "/media/atmosphere/road.jpg",
-        "image_caption": "Atmospheric road photograph. Not an ASCOM project.",
-        "image_is_company_photo": False,
-        "sort_order": 5,
-    },
-    {
-        "slug": "municipal-services",
-        "name": "Municipal services",
-        "summary": "Body paint and branding of RWMC operational vehicles.",
-        "body": "The published RWMC project is vehicle painting and branding. WASA Lahore appears as a logo on the previous website and is not given a project of its own here.",
-        "image": "/media/projects/rwmc-vehicle-branding/01.jpg",
-        "image_caption": "Published photograph of an RWMC vehicle after branding.",
-        "image_is_company_photo": True,
-        "sort_order": 6,
-    },
-    {
-        "slug": "commercial-organisations",
-        "name": "Commercial organisations",
-        "summary": "Signage, retail branding, packaging and giveaways.",
-        "body": "Creative Solutions lists trade marketing, petroleum retail identity, shop renovation, packaging and corporate gifts. Commercial logos on the previous site include Mezan, HBL, UMT, the University of the Punjab and Zameen. Those logos are not paired with a written case study.",
-        "image": "/media/projects/wildlife-vehicle-branding/01.jpg",
-        "image_caption": "Published branding photograph. Commercial case studies were not written up on the previous site.",
-        "image_is_company_photo": True,
-        "sort_order": 7,
-    },
-]
 
 HIGHLIGHT_ROWS = [
     {"group_key": "capability", "title": "Signage and branding", "summary": "Signage media, vehicle livery and brand visibility, one part of the company since 2018.", "href": "/businesses/creative-solutions", "sort_order": 1},

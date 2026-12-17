@@ -15,7 +15,6 @@ from app.models import (
     CompanyValue,
     Division,
     DivisionOffering,
-    Industry,
     Inquiry,
     Job,
     MediaAsset,
@@ -35,7 +34,6 @@ from app.schemas.inputs import (
     CategoryWrite,
     CompanyUpdate,
     DivisionWrite,
-    IndustryWrite,
     InquiryStatus,
     JobWrite,
     OrganizationWrite,
@@ -51,7 +49,6 @@ from app.services.present import (
     category_dict,
     company_dict,
     division_dict,
-    industry_dict,
     inquiry_dict,
     job_dict,
     organization_dict,
@@ -395,42 +392,6 @@ def update_project(item_id: UUID, body: ProjectWrite, db: Session = Depends(get_
 @router.delete("/admin/projects/{item_id}")
 def delete_project(item_id: UUID, db: Session = Depends(get_db)):
     db.delete(_get(db, Project, item_id))
-    db.commit()
-    return ok({"deleted": True})
-
-
-@router.get("/admin/industries")
-def admin_industries(db: Session = Depends(get_db)):
-    rows = db.scalars(select(Industry).order_by(Industry.sort_order)).all()
-    return ok([industry_dict(item, detailed=True) for item in rows])
-
-
-@router.post("/admin/industries", status_code=201)
-def create_industry(body: IndustryWrite, db: Session = Depends(get_db)):
-    data = body.model_dump()
-    data["slug"] = _slug(db, Industry, data.get("slug"), data["name"])
-    item = Industry(**data)
-    db.add(item)
-    db.commit()
-    db.refresh(item)
-    return ok(industry_dict(item, detailed=True))
-
-
-@router.patch("/admin/industries/{item_id}")
-def update_industry(item_id: UUID, body: IndustryWrite, db: Session = Depends(get_db)):
-    item = _get(db, Industry, item_id)
-    data = body.model_dump(exclude_unset=True)
-    if "slug" in data or "name" in data:
-        data["slug"] = _slug(db, Industry, data.get("slug", item.slug), data.get("name", item.name), item.id)
-    for key, value in data.items():
-        setattr(item, key, value)
-    db.commit()
-    return ok(industry_dict(item, detailed=True))
-
-
-@router.delete("/admin/industries/{item_id}")
-def delete_industry(item_id: UUID, db: Session = Depends(get_db)):
-    db.delete(_get(db, Industry, item_id))
     db.commit()
     return ok({"deleted": True})
 

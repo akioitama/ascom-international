@@ -162,9 +162,6 @@ export function Header({
             <NavLink href="/projects" active={isActive("/projects")} onClick={close}>
               Projects
             </NavLink>
-            <NavLink href="/industries" active={isActive("/industries")} onClick={close}>
-              Industries
-            </NavLink>
             <MenuTrigger id="resources" label="Resources" href="/resources" menu={menu} setMenu={setMenu} active={isActive("/resources") || isActive("/code-of-conduct")} onNavigate={close} compact>
               <ul className="w-80 py-2">
                 {resources.map((item) => (
@@ -226,9 +223,6 @@ export function Header({
                 <MobileGroup label="Businesses" all={{ href: "/businesses", label: "All businesses" }} items={divisions} onClick={close} />
                 <MobileLink href="/projects" onClick={close} active={isActive("/projects")}>
                   Projects
-                </MobileLink>
-                <MobileLink href="/industries" onClick={close} active={isActive("/industries")}>
-                  Industries
                 </MobileLink>
                 <MobileGroup label="Resources" items={resources} onClick={close} />
                 <MobileLink href="/careers" onClick={close} active={isActive("/careers")}>

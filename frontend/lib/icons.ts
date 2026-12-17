@@ -35,30 +35,9 @@ import {
   Triangle,
   Truck,
   Building,
-  Car,
   Cog,
-  Landmark,
-  Recycle,
-  Siren,
-  Tractor,
-  Zap,
   type LucideIcon,
 } from "lucide-react";
-
-const byIndustry: Record<string, LucideIcon> = {
-  infrastructure: Construction,
-  "government-and-public-sector": Landmark,
-  "industrial-manufacturing": Factory,
-  "emergency-and-fire-safety": Siren,
-  transportation: Route,
-  "municipal-services": Recycle,
-  "commercial-organisations": Store,
-  automotive: Car,
-  agriculture: Tractor,
-  "energy-and-power": Zap,
-  "machinery-and-equipment": Cog,
-  "general-industry": Building,
-};
 
 const byDivision: Record<string, LucideIcon> = {
   "creative-solutions": Signpost,
@@ -73,10 +52,6 @@ const byDivision: Record<string, LucideIcon> = {
 
 export function divisionIcon(slug: string): LucideIcon {
   return byDivision[slug] ?? Milestone;
-}
-
-export function industryIcon(slug: string): LucideIcon {
-  return byIndustry[slug] ?? Milestone;
 }
 
 const byCategory: Record<string, LucideIcon> = {

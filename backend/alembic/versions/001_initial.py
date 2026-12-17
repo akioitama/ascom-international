@@ -40,7 +40,6 @@ def downgrade() -> None:
         "site_settings",
         "resources",
         "organizations",
-        "industries",
         "highlights",
         "divisions",
         "product_categories",

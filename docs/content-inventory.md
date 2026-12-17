@@ -30,7 +30,7 @@ Tone rule used everywhere: keep a published activity, drop an unsupported superl
 | Divisions | Four homepage divisions, with their published one-line summaries | Fashion shop blocks from `/home/` |
 | Capabilities | Manufacturing, vehicles, metal fabrication, road safety, construction categories, signage. Each links to a real page | Invented capability metrics |
 | Projects | All nine published projects | Invented dates and values |
-| Industries | Seven industries tied to a published activity or a named project | An industry that exists only as a logo |
+| Industries | Removed from the site. The section index, detail pages, navigation entry and sitemap entries are gone; `/industries` and `/industries/{slug}` now redirect to the home page. The industry records remain in `site.json` but are no longer read | An industry that exists only as a logo |
 | Manufacturing band | Process list and Sundar address | 70,000 sq ft and 100+ people, until confirmed |
 | Why ASCOM | In-house processes, vehicle projects, signage history, Sundar factory, OEM/ODM wording | “Leading”, “world-class”, “unparalleled” |
 | Organisations | Logos whose names were read from the files, with a line that a logo is not a contract | ISO mark, certificate scans, Nestlé, University of Peshawar |
@@ -89,17 +89,17 @@ Technical documents: none were available, so the document area is empty until an
 
 `/projects` lists all nine, with division filters and search. Each detail page has the source statement, the gallery, the related division, related products, and a link to the inquiry form. Fields for date, value, and location exist in the database and are filled only when the source gave them (cycle-boat locations, Sundar prefabricated site, and the clients named in the project sentences).
 
-## Industries
+## Industries (removed)
 
-| Page | Why it is included |
-| --- | --- |
-| Infrastructure | Construction categories and the Sundar prefabricated project |
-| Government and public sector | Named project clients (DGP Army, Tourism Development Corporation of Punjab, Wildlife and Parks) and the government marks on the logo wall |
-| Industrial manufacturing | Manufacturing page and factory address |
-| Emergency and fire safety | Fire truck, foam unit, cylinders |
-| Transportation | Road signs, road-safety products, highway category |
-| Municipal services | RWMC vehicle branding. WASA is only a logo, so the page does not describe a WASA project |
-| Commercial organisations | Signage, branding, and giveaway lists. Commercial logos are shown as logos |
+The Industries section has been removed from the website. There are no `/industries` pages in
+navigation, the footer, the homepage or the sitemap, and the addresses redirect to the home page.
+The `industries` records are still present in `frontend/content/site.json` as an archive and are
+no longer read by any page. The business pages named in the former industry rows still carry that
+content: construction and the Sundar prefabricated project on `/businesses/construction`,
+manufacturing on `/businesses/manufacturing`, the fire and vehicle projects on
+`/businesses/vehicle-customisation`, and the road and signage work on `/businesses/creative-solutions`
+and `/businesses/safety`. Registrations and clients continue to appear on the homepage and the
+About page.
 
 ## Resources
 

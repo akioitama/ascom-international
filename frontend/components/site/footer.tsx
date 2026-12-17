@@ -8,7 +8,6 @@ const companyLinks = [
   ["/businesses", "Businesses"],
   ["/products", "Products & Solutions"],
   ["/projects", "Projects"],
-  ["/industries", "Industries"],
   ["/resources", "Resources"],
   ["/careers", "Careers"],
   ["/contact", "Contact"],

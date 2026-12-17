@@ -81,18 +81,6 @@ export type ProjectCard = {
   seo_title?: string | null;
   seo_description?: string | null;
 };
-export type Industry = {
-  id: string;
-  slug: string;
-  name: string;
-  summary: string;
-  body?: string;
-  image: string | null;
-  image_caption: string | null;
-  image_is_company_photo: boolean;
-  seo_title?: string | null;
-  seo_description?: string | null;
-};
 export type Organization = {
   id: string;
   name: string;
@@ -133,7 +121,6 @@ export type HomePayload = {
   divisions: Division[];
   highlights: Highlight[];
   projects: ProjectCard[];
-  industries: Industry[];
   organizations: Organization[];
   statistics: Statistic[];
 };

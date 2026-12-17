@@ -312,7 +312,7 @@ export default function HomePage() {
           <Reveal>
             <SectionHeading
               index="03"
-              label="Industries and organisations"
+              label="Clients and registrations"
               compact
               title={
                 <>
@@ -320,7 +320,6 @@ export default function HomePage() {
                 </>
               }
               intro={settings.organization_note}
-              action={{ href: "/industries", label: "All industries" }}
             />
           </Reveal>
 

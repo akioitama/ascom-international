@@ -30,8 +30,6 @@ Validation errors use HTTP 422 and `details` entries of `loc` and `msg`.
 | GET | `/api/v1/product-categories` | Active categories |
 | GET | `/api/v1/projects` | Query: `q`, `division`, `page`, `page_size` |
 | GET | `/api/v1/projects/{slug}` | Project and gallery |
-| GET | `/api/v1/industries` | Active industries |
-| GET | `/api/v1/industries/{slug}` | Industry detail |
 | GET | `/api/v1/resources` | Query: `category` |
 | GET | `/api/v1/resources/{slug}` | Resource detail |
 | GET | `/api/v1/careers` | Active vacancies. Empty array if none |
@@ -75,8 +73,6 @@ All of these require an active authenticated user.
 | PATCH, DELETE | `/api/v1/admin/categories/{id}` | Update or delete a category |
 | GET, POST | `/api/v1/admin/projects` | List and create |
 | GET, PATCH, DELETE | `/api/v1/admin/projects/{id}` | Update, including gallery rows |
-| GET, POST | `/api/v1/admin/industries` | List and create |
-| PATCH, DELETE | `/api/v1/admin/industries/{id}` | Update or delete |
 | GET, POST | `/api/v1/admin/resources` | List and create |
 | PATCH, DELETE | `/api/v1/admin/resources/{id}` | Update or delete |
 | GET, POST | `/api/v1/admin/organizations` | Logos and names |

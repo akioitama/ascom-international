@@ -138,20 +138,6 @@ class ProjectWrite(BaseModel):
     product_ids: list[UUID] | None = None
 
 
-class IndustryWrite(BaseModel):
-    name: str
-    slug: str | None = None
-    summary: str
-    body: str = ""
-    image: str | None = None
-    image_caption: str | None = None
-    image_is_company_photo: bool = False
-    is_active: bool = True
-    sort_order: int = 0
-    seo_title: str | None = None
-    seo_description: str | None = None
-
-
 class ResourceWrite(BaseModel):
     title: str
     slug: str | None = None

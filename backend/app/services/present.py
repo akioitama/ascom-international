@@ -140,25 +140,6 @@ def project_dict(item, detailed: bool = False) -> dict:
     return payload
 
 
-def industry_dict(item, detailed: bool = False) -> dict:
-    payload = {
-        "id": item.id,
-        "slug": item.slug,
-        "name": item.name,
-        "summary": item.summary,
-        "image": item.image,
-        "image_caption": item.image_caption,
-        "image_is_company_photo": item.image_is_company_photo,
-        "is_active": item.is_active,
-        "sort_order": item.sort_order,
-        "seo_title": item.seo_title,
-        "seo_description": item.seo_description,
-    }
-    if detailed:
-        payload["body"] = item.body
-    return payload
-
-
 def organization_dict(item) -> dict:
     return {
         "id": item.id,

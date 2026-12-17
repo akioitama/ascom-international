@@ -9,6 +9,10 @@ const nextConfig: NextConfig = {
       // exist, so an old or bookmarked project address goes to the Projects page rather than a
       // dead end; the project's photographs are shown on its card there and on its business page.
       { source: "/projects/:slug", destination: "/projects", permanent: true },
+      // The Industries section was removed. Its index and detail addresses now go to the home
+      // page rather than a dead end, for old links and search results.
+      { source: "/industries", destination: "/", permanent: true },
+      { source: "/industries/:slug", destination: "/", permanent: true },
     ];
   },
 };

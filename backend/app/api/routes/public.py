@@ -8,7 +8,6 @@ from app.models import (
     CompanyValue,
     Division,
     Highlight,
-    Industry,
     Job,
     Organization,
     Product,
@@ -23,7 +22,6 @@ from app.services.present import (
     company_dict,
     division_dict,
     highlight_dict,
-    industry_dict,
     job_dict,
     organization_dict,
     product_dict,
@@ -80,7 +78,6 @@ def home(db: Session = Depends(get_db)):
         .options(selectinload(Project.images), selectinload(Project.division))
         .order_by(Project.sort_order)
     ).all()
-    industries = db.scalars(select(Industry).where(Industry.is_active.is_(True)).order_by(Industry.sort_order)).all()
     organizations = db.scalars(select(Organization).where(Organization.is_active.is_(True)).order_by(Organization.sort_order)).all()
     highlights = db.scalars(select(Highlight).where(Highlight.is_active.is_(True)).order_by(Highlight.sort_order)).all()
     values = db.scalars(select(CompanyValue).order_by(CompanyValue.sort_order)).all()
@@ -96,7 +93,6 @@ def home(db: Session = Depends(get_db)):
             "divisions": [division_dict(item) for item in divisions],
             "highlights": [highlight_dict(item) for item in highlights],
             "projects": [project_dict(item) for item in projects],
-            "industries": [industry_dict(item) for item in industries],
             "organizations": [organization_dict(item) for item in organizations],
             "statistics": [statistic_dict(item) for item in stats],
         }
@@ -234,20 +230,6 @@ def project_detail(slug: str, db: Session = Depends(get_db)):
     payload = project_dict(item, detailed=True)
     payload["products"] = [product_dict(product) for product in item.products if product.is_active]
     return ok(payload)
-
-
-@router.get("/industries")
-def industries(db: Session = Depends(get_db)):
-    rows = db.scalars(select(Industry).where(Industry.is_active.is_(True)).order_by(Industry.sort_order)).all()
-    return ok([industry_dict(item) for item in rows])
-
-
-@router.get("/industries/{slug}")
-def industry_detail(slug: str, db: Session = Depends(get_db)):
-    item = db.scalar(select(Industry).where(Industry.slug == slug, Industry.is_active.is_(True)))
-    if item is None:
-        raise HTTPException(status_code=404, detail="Industry not found")
-    return ok(industry_dict(item, detailed=True))
 
 
 @router.get("/resources")

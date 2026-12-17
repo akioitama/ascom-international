@@ -66,24 +66,6 @@ CREATE TABLE highlights (
 	PRIMARY KEY (id)
 );
 
-CREATE TABLE industries (
-	id UUID NOT NULL, 
-	slug VARCHAR(160) NOT NULL, 
-	name VARCHAR(160) NOT NULL, 
-	summary TEXT NOT NULL, 
-	body TEXT NOT NULL, 
-	image VARCHAR(400), 
-	image_caption TEXT, 
-	image_is_company_photo BOOLEAN NOT NULL, 
-	is_active BOOLEAN NOT NULL, 
-	sort_order INTEGER NOT NULL, 
-	seo_title VARCHAR(180), 
-	seo_description TEXT, 
-	created_at TIMESTAMP WITH TIME ZONE DEFAULT now() NOT NULL, 
-	updated_at TIMESTAMP WITH TIME ZONE DEFAULT now() NOT NULL, 
-	PRIMARY KEY (id)
-);
-
 CREATE TABLE inquiries (
 	id UUID NOT NULL, 
 	full_name VARCHAR(160) NOT NULL, 
@@ -315,8 +297,6 @@ CREATE INDEX ix_divisions_is_active ON divisions (is_active);
 CREATE UNIQUE INDEX ix_divisions_slug ON divisions (slug);
 
 CREATE INDEX ix_highlights_group_key ON highlights (group_key);
-
-CREATE UNIQUE INDEX ix_industries_slug ON industries (slug);
 
 CREATE INDEX ix_inquiries_status ON inquiries (status);
 

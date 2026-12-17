@@ -100,23 +100,6 @@ class Highlight(Base):
     is_active: Mapped[bool] = mapped_column(Boolean, default=True)
 
 
-class Industry(Base, TimestampMixin):
-    __tablename__ = "industries"
-
-    id: Mapped[uuid.UUID] = mapped_column(Uuid(as_uuid=True), primary_key=True, default=new_uuid)
-    slug: Mapped[str] = mapped_column(String(160), unique=True, index=True)
-    name: Mapped[str] = mapped_column(String(160))
-    summary: Mapped[str] = mapped_column(Text)
-    body: Mapped[str] = mapped_column(Text, default="")
-    image: Mapped[str | None] = mapped_column(String(400), nullable=True)
-    image_caption: Mapped[str | None] = mapped_column(Text, nullable=True)
-    image_is_company_photo: Mapped[bool] = mapped_column(Boolean, default=False)
-    is_active: Mapped[bool] = mapped_column(Boolean, default=True)
-    sort_order: Mapped[int] = mapped_column(Integer, default=0)
-    seo_title: Mapped[str | None] = mapped_column(String(180), nullable=True)
-    seo_description: Mapped[str | None] = mapped_column(Text, nullable=True)
-
-
 project_products = Table(
     "project_products",
     Base.metadata,

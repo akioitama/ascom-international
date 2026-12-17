@@ -1,5 +1,5 @@
 import type { MetadataRoute } from "next";
-import { getDivisions, getIndustries, getProducts } from "@/lib/content";
+import { getDivisions, getProducts } from "@/lib/content";
 import { siteUrl } from "@/lib/utils";
 
 // Projects are browsed on /projects and on their business page, so there are no per-project
@@ -12,14 +12,12 @@ export default function sitemap(): MetadataRoute.Sitemap {
     "/businesses",
     "/products",
     "/projects",
-    "/industries",
     "/resources",
     "/careers",
     "/contact",
     "/code-of-conduct",
     ...getDivisions().map((item) => `/businesses/${item.slug}`),
     ...getProducts().map((item) => `/products/${item.slug}`),
-    ...getIndustries().map((item) => `/industries/${item.slug}`),
   ];
   return paths.map((path) => ({ url: `${site}${path || "/"}` }));
 }
