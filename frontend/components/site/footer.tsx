@@ -22,14 +22,30 @@ export function Footer({ company, divisions }: { company: Company; divisions: Di
         <div aria-hidden className="pointer-events-none absolute inset-x-0 bottom-0 -z-10 select-none overflow-hidden">
           <p className="-mb-[3.4vw] font-display text-[16vw] font-semibold leading-[0.8] tracking-[-0.065em] text-white/[0.04] xl:text-[15rem] xl:-mb-14">ASCOM</p>
         </div>
-        <div className="relative col-span-2 lg:col-span-3 lg:pr-8">
+        <div className="relative col-span-2 flex flex-col lg:col-span-3 lg:pr-8">
           {/* eslint-disable-next-line @next/next/no-img-element */}
-          <img src="/media/brand/ascom-logo.png" alt="ASCOM International" className="h-9 w-auto brightness-0 invert" />
+          <img src="/media/brand/ascom-logo.png" alt="ASCOM International" className="h-9 w-auto max-w-none self-start brightness-0 invert" />
           <p className="mt-3 max-w-sm text-[0.8125rem] leading-5 text-white/60">{company.summary}</p>
-          <Link href="/contact" className="group/cta mt-3.5 inline-flex items-center gap-2.5 border-b border-white/30 pb-0.5 text-[0.8125rem] font-medium transition-colors hover:border-white">
-            Request an Inquiry
-            <ArrowUpRight className="h-3.5 w-3.5 transition-transform duration-500 ease-out-expo group-hover/cta:-translate-y-0.5 group-hover/cta:translate-x-0.5" strokeWidth={1.75} aria-hidden />
-          </Link>
+          {/* The two marks shown in the header sit beside the inquiry link while the columns are
+              stacked, then drop into the empty space below it at lg, where the contact column sets
+              the row height. Either way they reuse the header's artwork at a smaller size. */}
+          <div className="mt-3 flex items-center justify-between gap-3 sm:mt-3.5 lg:mt-auto lg:pt-8">
+            <Link href="/contact" className="group/cta inline-flex items-center gap-2.5 border-b border-white/30 pb-0.5 text-[0.8125rem] font-medium transition-colors hover:border-white">
+              Request an Inquiry
+              <ArrowUpRight className="h-3.5 w-3.5 transition-transform duration-500 ease-out-expo group-hover/cta:-translate-y-0.5 group-hover/cta:translate-x-0.5" strokeWidth={1.75} aria-hidden />
+            </Link>
+            <div className="flex shrink-0 items-center gap-3 sm:gap-4">
+              {/* Trim-cropped at its edges, so the ISO mark needs a slightly smaller box to sit level. */}
+              {/* eslint-disable-next-line @next/next/no-img-element */}
+              <img src="/media/brand/iso-certification.png" alt="ISO 9001 certified company" className="h-6 w-auto max-w-none shrink-0 sm:h-7" />
+              {/* eslint-disable-next-line @next/next/no-img-element */}
+              <img
+                src="/media/brand/partnering-in-pakistan.png"
+                alt="Partnering in Pakistan's Rise and Progress"
+                className="h-6 w-auto max-w-none shrink-0 sm:h-7"
+              />
+            </div>
+          </div>
         </div>
 
         <FooterList title="Company" className="relative col-span-1 lg:col-span-3" twoCol>
