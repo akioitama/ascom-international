@@ -13,6 +13,10 @@ const nextConfig: NextConfig = {
       // page rather than a dead end, for old links and search results.
       { source: "/industries", destination: "/", permanent: true },
       { source: "/industries/:slug", destination: "/", permanent: true },
+      // The Resources section was removed. The Code of Conduct, its one published document, is now
+      // the whole of that menu entry, so the old address goes straight to the policy it listed
+      // rather than the home page or a dead end.
+      { source: "/resources", destination: "/code-of-conduct", permanent: true },
     ];
   },
 };

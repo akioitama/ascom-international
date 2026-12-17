@@ -86,10 +86,6 @@ export function getProject(slug: string) {
   return { ...projectCard(project), products };
 }
 
-export function getResources(category?: string) {
-  return data.resources.filter((item) => (category ? item.category === category : true));
-}
-
 export function getResource(slug: string) {
   return data.resources.find((item) => item.slug === slug) ?? null;
 }

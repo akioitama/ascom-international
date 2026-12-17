@@ -23,7 +23,10 @@ export default async function ConductPage() {
         kicker="Governance"
         title={resource.title}
         text={resource.summary}
-        crumbs={[{ href: "/", label: "Home" }, { href: "/resources", label: "Resources" }, { label: resource.title }]}
+        // The Resources index was removed and its menu entry now opens this page, so the middle
+        // crumb is a label rather than a link: it keeps the trail readable without pointing at a
+        // page that no longer exists.
+        crumbs={[{ href: "/", label: "Home" }, { label: "Resources" }, { label: resource.title }]}
       />
       <article className="bg-foam">
         <div className="shell grid gap-12 py-20 lg:grid-cols-12 lg:gap-6 lg:py-28">

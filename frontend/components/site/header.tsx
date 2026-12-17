@@ -11,7 +11,6 @@ type Item = { href: string; label: string; note?: string; image?: string | null 
 type MenuKey = "businesses" | "resources" | null;
 
 const resources: Item[] = [
-  { href: "/resources", label: "Resource centre", note: "Company documents and policies." },
   { href: "/code-of-conduct", label: "Code of conduct", note: "Ethics, anti-bribery and raising a concern." },
 ];
 export function Header({
@@ -162,7 +161,7 @@ export function Header({
             <NavLink href="/projects" active={isActive("/projects")} onClick={close}>
               Projects
             </NavLink>
-            <MenuTrigger id="resources" label="Resources" href="/resources" menu={menu} setMenu={setMenu} active={isActive("/resources") || isActive("/code-of-conduct")} onNavigate={close} compact>
+            <MenuTrigger id="resources" label="Resources" href="/code-of-conduct" menu={menu} setMenu={setMenu} active={isActive("/code-of-conduct")} onNavigate={close} compact>
               <ul className="w-80 py-2">
                 {resources.map((item) => (
                   <li key={item.href}>

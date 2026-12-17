@@ -101,14 +101,13 @@ manufacturing on `/businesses/manufacturing`, the fire and vehicle projects on
 and `/businesses/safety`. Registrations and clients continue to appear on the homepage and the
 About page.
 
-## Resources
+## Resources (removed)
 
-| Category | Current content |
-| --- | --- |
-| Governance | Code of conduct, full text, on its own page |
-| Company profile, brochures, catalogues, specifications, safety documents, news, articles, case studies, certifications | No file was published. The page explains that and the admin upload is ready |
-
-Expired scans (PEC licence, professional tax, LCCI membership, FBR screenshot) are not offered as downloads.
+The Resources index has been removed from the website. The Code of Conduct was the only document
+published under it, so the Resources menu entry (header, desktop dropdown and mobile menu) now
+opens the Code of Conduct page directly, and `/resources` redirects there. The entry is gone from
+the footer and the sitemap, and no page reads the former category list. The Code of Conduct keeps
+its own route, `/code-of-conduct`, and its full text.
 
 ## Careers
 
