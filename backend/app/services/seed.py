@@ -808,23 +808,24 @@ HIGHLIGHT_ROWS = [
 ]
 
 ORGANIZATION_ROWS = [
-    # Every registration logo is published in its own colours, so the site never greyscales them.
-    # The first seven fill the first row and the rest the second, in sort order.
-    ("Pakistan Engineering Council", "registration", "/media/organizations/pec.jpg", "Crest shown in the logo's own colours. The licence scan is not republished.", 1, True),
-    ("Federal Board of Revenue", "registration", "/media/organizations/fbr.jpg", "Logo shown in the logo's own colours.", 2, True),
-    ("Punjab Revenue Authority", "registration", "/media/organizations/pra.jpg", "Logo shown in the logo's own colours.", 3, True),
-    ("Khyber Pakhtunkhwa Revenue Authority", "registration", "/media/organizations/kpra.jpg", "Registration body (KPK NTN). Logo shown in the logo's own colours.", 4, True),
-    ("Lahore Chamber of Commerce & Industry", "registration", "/media/organizations/lcci.jpg", "Logo shown in the logo's own colours. The membership certificate is not republished.", 5, True),
-    ("Pakistan Single Window", "registration", "/media/organizations/psw.jpg", "Logo shown in the logo's own colours.", 6, True),
-    ("Excise, Taxation & Narcotics Control Department, Punjab", "registration", "/media/organizations/excise.jpg", "Logo shown in the logo's own colours.", 7, True),
-    # Second registrations row, also in the logos' own colours.
-    ("Ministry of Defence Production", "registration", "/media/organizations/state-emblem-pakistan.png", "State emblem of Pakistan, shown in the second registrations row in the logo's own colours.", 8, True),
-    ("Pakistan Navy", "registration", "/media/organizations/pakistan-navy.png", "Logo shown in the second registrations row, in the logo's own colours.", 9, True),
-    ("Pakistan Air Force", "registration", "/media/organizations/paf.png", "Logo shown in the second registrations row, in the logo's own colours.", 10, True),
-    ("Pakistan Aeronautical Complex, Kamra", "registration", "/media/organizations/kamra.png", "Logo shown in the second registrations row, in the logo's own colours.", 11, True),
-    ("Heavy Industries Taxila", "registration", "/media/organizations/heavy-industries-taxila.png", "Logo shown in the second registrations row, in the logo's own colours.", 12, True),
-    ("Karachi Shipyard & Engineering Works", "registration", "/media/organizations/karachi-shipyard.png", "Logo shown in the second registrations row, in the logo's own colours.", 13, True),
-    ("ISO 9001 Certification", "registration", "/media/organizations/iso-9001-certified.png", "Certification mark shown in the second registrations row, in the logo's own colours.", 14, True),
+    # Every logo, registration bodies and clients alike, is rendered black by default and shows
+    # its own colours on hover. The first seven registrations fill the first row and the rest the
+    # second, in sort order.
+    ("Pakistan Engineering Council", "registration", "/media/organizations/pec.jpg", "Crest shown in the logo's own colours on hover. The licence scan is not republished.", 1),
+    ("Federal Board of Revenue", "registration", "/media/organizations/fbr.jpg", "Logo shown in the logo's own colours on hover.", 2),
+    ("Punjab Revenue Authority", "registration", "/media/organizations/pra.jpg", "Logo shown in the logo's own colours on hover.", 3),
+    ("Khyber Pakhtunkhwa Revenue Authority", "registration", "/media/organizations/kpra.jpg", "Registration body (KPK NTN). Logo shown in the logo's own colours on hover.", 4),
+    ("Lahore Chamber of Commerce & Industry", "registration", "/media/organizations/lcci.jpg", "Logo shown in the logo's own colours on hover. The membership certificate is not republished.", 5),
+    ("Pakistan Single Window", "registration", "/media/organizations/psw.jpg", "Logo shown in the logo's own colours on hover.", 6),
+    ("Excise, Taxation & Narcotics Control Department, Punjab", "registration", "/media/organizations/excise.jpg", "Logo shown in the logo's own colours on hover.", 7),
+    # Second registrations row.
+    ("Ministry of Defence Production", "registration", "/media/organizations/state-emblem-pakistan.png", "State emblem of Pakistan, shown in the second registrations row.", 8),
+    ("Pakistan Navy", "registration", "/media/organizations/pakistan-navy.png", "Logo shown in the second registrations row.", 9),
+    ("Pakistan Air Force", "registration", "/media/organizations/paf.png", "Logo shown in the second registrations row.", 10),
+    ("Pakistan Aeronautical Complex, Kamra", "registration", "/media/organizations/kamra.png", "Logo shown in the second registrations row.", 11),
+    ("Heavy Industries Taxila", "registration", "/media/organizations/heavy-industries-taxila.png", "Logo shown in the second registrations row.", 12),
+    ("Karachi Shipyard & Engineering Works", "registration", "/media/organizations/karachi-shipyard.png", "Logo shown in the second registrations row.", 13),
+    ("ISO 9001 Certification", "registration", "/media/organizations/iso-9001-certified.png", "Certification mark shown in the second registrations row.", 14),
     ("Government of the Punjab", "client", "/media/organizations/govt-punjab.jpg", "Logo shown under clients.", 1),
     ("Government of Sindh", "client", "/media/organizations/govt-sindh.jpg", "Logo shown under clients.", 2),
     ("Government of Khyber Pakhtunkhwa", "client", "/media/organizations/govt-kpk.jpg", "Logo shown under clients.", 3),
@@ -856,7 +857,8 @@ def _org_rows():
     for name, kind, logo, notes, order, *flags in ORGANIZATION_ROWS:
         row = {"name": name, "kind": kind, "logo_url": logo, "notes": notes, "sort_order": order, "is_active": True}
         if flags:
-            # Colour-preserved logos; the site renders these without the greyscale hover effect.
+            # Colour-preserved logos; kept for data compatibility. The homepage currently applies
+            # the black-to-colour hover to every logo, so no organisation sets this flag.
             row["is_colored"] = bool(flags[0])
         rows.append(row)
     return rows

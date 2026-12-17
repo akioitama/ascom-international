@@ -2835,7 +2835,6 @@
       "logo_url": "/media/organizations/pec.jpg",
       "notes": "Registration body.",
       "sort_order": 1,
-      "is_colored": true,
       "is_active": true
     },
     {
@@ -2845,7 +2844,6 @@
       "logo_url": "/media/organizations/fbr.jpg",
       "notes": "Registration body.",
       "sort_order": 2,
-      "is_colored": true,
       "is_active": true
     },
     {
@@ -2855,7 +2853,6 @@
       "logo_url": "/media/organizations/pra.jpg",
       "notes": "Registration body.",
       "sort_order": 3,
-      "is_colored": true,
       "is_active": true
     },
     {
@@ -2865,7 +2862,6 @@
       "logo_url": "/media/organizations/kpra.jpg",
       "notes": "Registration body (KPK NTN).",
       "sort_order": 4,
-      "is_colored": true,
       "is_active": true
     },
     {
@@ -2875,7 +2871,6 @@
       "logo_url": "/media/organizations/lcci.jpg",
       "notes": "Registration body.",
       "sort_order": 5,
-      "is_colored": true,
       "is_active": true
     },
     {
@@ -2885,7 +2880,6 @@
       "logo_url": "/media/organizations/psw.jpg",
       "notes": "Registration body.",
       "sort_order": 6,
-      "is_colored": true,
       "is_active": true
     },
     {
@@ -2895,7 +2889,6 @@
       "logo_url": "/media/organizations/excise.jpg",
       "notes": "Registration body.",
       "sort_order": 7,
-      "is_colored": true,
       "is_active": true
     },
     {
@@ -2903,9 +2896,8 @@
       "name": "Ministry of Defence Production",
       "kind": "registration",
       "logo_url": "/media/organizations/state-emblem-pakistan.png",
-      "notes": "State emblem of Pakistan, shown in the second registrations row in the logo's own colours.",
+      "notes": "State emblem of Pakistan, shown in the second registrations row.",
       "sort_order": 8,
-      "is_colored": true,
       "is_active": true
     },
     {
@@ -2913,9 +2905,8 @@
       "name": "Pakistan Navy",
       "kind": "registration",
       "logo_url": "/media/organizations/pakistan-navy.png",
-      "notes": "Logo shown in the second registrations row, in the logo's own colours.",
+      "notes": "Logo shown in the second registrations row.",
       "sort_order": 9,
-      "is_colored": true,
       "is_active": true
     },
     {
@@ -2923,9 +2914,8 @@
       "name": "Pakistan Air Force",
       "kind": "registration",
       "logo_url": "/media/organizations/paf.png",
-      "notes": "Logo shown in the second registrations row, in the logo's own colours.",
+      "notes": "Logo shown in the second registrations row.",
       "sort_order": 10,
-      "is_colored": true,
       "is_active": true
     },
     {
@@ -2933,9 +2923,8 @@
       "name": "Pakistan Aeronautical Complex, Kamra",
       "kind": "registration",
       "logo_url": "/media/organizations/kamra.png",
-      "notes": "Logo shown in the second registrations row, in the logo's own colours.",
+      "notes": "Logo shown in the second registrations row.",
       "sort_order": 11,
-      "is_colored": true,
       "is_active": true
     },
     {
@@ -2943,9 +2932,8 @@
       "name": "Heavy Industries Taxila",
       "kind": "registration",
       "logo_url": "/media/organizations/heavy-industries-taxila.png",
-      "notes": "Logo shown in the second registrations row, in the logo's own colours.",
+      "notes": "Logo shown in the second registrations row.",
       "sort_order": 12,
-      "is_colored": true,
       "is_active": true
     },
     {
@@ -2953,9 +2941,8 @@
       "name": "Karachi Shipyard & Engineering Works",
       "kind": "registration",
       "logo_url": "/media/organizations/karachi-shipyard.png",
-      "notes": "Logo shown in the second registrations row, in the logo's own colours.",
+      "notes": "Logo shown in the second registrations row.",
       "sort_order": 13,
-      "is_colored": true,
       "is_active": true
     },
     {
@@ -2963,9 +2950,8 @@
       "name": "ISO 9001 Certification",
       "kind": "registration",
       "logo_url": "/media/organizations/iso-9001-certified.png",
-      "notes": "Certification mark shown in the second registrations row, in the logo's own colours.",
+      "notes": "Certification mark shown in the second registrations row.",
       "sort_order": 14,
-      "is_colored": true,
       "is_active": true
     },
     {

@@ -65,9 +65,8 @@ export default function HomePage() {
   const reasons = highlights.filter((item) => item.group_key === "why").sort(byOrder);
   const clients = organizations.filter((item) => item.kind === "client");
   const registrations = organizations.filter((item) => item.kind === "registration").sort(byOrder);
-  // The registrations sit in two balanced rows of seven, split by sort order. Row membership is
-  // independent of `is_colored`: every logo is shown in its own colours, so colour never decides
-  // which row a body lands in.
+  // The registrations sit in two balanced rows of seven, split by sort order. Row membership
+  // follows sort order only; every logo, registration or client, is shown black until hover.
   const registrationRows = [registrations.slice(0, 7), registrations.slice(7)].filter((row) => row.length > 0);
   const [titleLead, titleRest] = splitTitle(settings.hero_title);
   const office = profile.head_office_address.split(",").slice(1, 3).join(",").trim();
@@ -419,8 +418,9 @@ function LogoGrid({
               loading="lazy"
               className={cn(
                 "h-7 w-full object-contain transition-[filter,opacity] duration-500 sm:h-9",
-                // Logos published in their own colours stay coloured; the rest keep the
-                // greyscale-to-colour hover treatment.
+                // One treatment for every logo: black by default, full colour on hover, and back
+                // to black when the pointer leaves. The flag is absent everywhere, so it never
+                // opts a logo out of this effect on the homepage.
                 !item.is_colored && "lg:opacity-80 lg:grayscale lg:group-hover:opacity-100 lg:group-hover:grayscale-0",
               )}
             />
