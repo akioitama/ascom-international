@@ -870,7 +870,7 @@
       "slug": "vehicle-painting-and-branding",
       "name": "Vehicle painting and branding",
       "summary": "Body paint and branding for operational vehicles.",
-      "description": "Projects include RWMC operational vehicles and Wildlife Rangers vehicles for the Wildlife and Parks Department.",
+      "description": "Projects include RWMC operational vehicles, Wildlife Rangers vehicles and Wildlife Rangers motorcycles for the Wildlife and Parks Department.",
       "hero_image": "/media/projects/wildlife-vehicle-branding/01.jpg",
       "hero_caption": "Project photograph.",
       "hero_is_company_photo": true,
@@ -884,7 +884,8 @@
       "division_slug": "creative-solutions",
       "project_slugs": [
         "rwmc-vehicle-branding",
-        "wildlife-vehicle-branding"
+        "wildlife-vehicle-branding",
+        "wildlife-bike-branding"
       ],
       "category": {
         "id": "vehicle-bodies",
@@ -1927,6 +1928,47 @@
       ]
     },
     {
+      "id": "wildlife-bike-branding",
+      "slug": "wildlife-bike-branding",
+      "title": "Wildlife ranger bike branding",
+      "summary": "Motorcycle painting and branding for Wildlife Rangers.",
+      "description": "Motorcycles branded for Wildlife Rangers, Wildlife and Parks Department.",
+      "client_name": "Wildlife and Parks Department",
+      "location": null,
+      "cover_image": "/media/projects/wildlife-vehicle-branding/05.jpg",
+      "is_featured": true,
+      "is_active": true,
+      "sort_order": 4,
+      "seo_title": "Wildlife ranger bike branding",
+      "seo_description": "Motorcycle painting and branding for Wildlife Rangers, published by ASCOM.",
+      "division_slug": "creative-solutions",
+      "division": {
+        "id": "creative-solutions",
+        "slug": "creative-solutions",
+        "name": "Creative Solutions"
+      },
+      "images": [
+        {
+          "id": "wildlife-bike-branding-1",
+          "url": "/media/projects/wildlife-vehicle-branding/05.jpg",
+          "alt": "Wildlife Rangers pickups lined up nose to tail, two carrying the orange bonnet lettering.",
+          "is_company_photo": true
+        },
+        {
+          "id": "wildlife-bike-branding-2",
+          "url": "/media/projects/wildlife-vehicle-branding/08.jpg",
+          "alt": "Row of olive green Wildlife Rangers pickups, the nearest with its front end toward the camera.",
+          "is_company_photo": true
+        },
+        {
+          "id": "wildlife-bike-branding-3",
+          "url": "/media/projects/wildlife-vehicle-branding/10.jpg",
+          "alt": "Honda 125 dispatch motorcycles in Wildlife Rangers green, with the helpline number 1107 on the fuel tank.",
+          "is_company_photo": true
+        }
+      ]
+    },
+    {
       "id": "mobile-foam-unit",
       "slug": "mobile-foam-unit",
       "title": "Mobile foam unit",
@@ -1937,7 +1979,7 @@
       "cover_image": "/media/projects/mobile-foam-unit/01.jpg",
       "is_featured": true,
       "is_active": true,
-      "sort_order": 4,
+      "sort_order": 5,
       "seo_title": "Mobile foam unit",
       "seo_description": "ASCOM's mobile foam unit project for DGP Army.",
       "division_slug": "vehicle-customisation",
@@ -1984,7 +2026,7 @@
       "cover_image": "/media/projects/water-trailer/01.jpg",
       "is_featured": true,
       "is_active": true,
-      "sort_order": 5,
+      "sort_order": 6,
       "seo_title": "Water trailer",
       "seo_description": "1.5-ton two-wheel water trailer by ASCOM International.",
       "division_slug": "vehicle-customisation",
@@ -2031,7 +2073,7 @@
       "cover_image": "/media/projects/cycle-boats/01.jpg",
       "is_featured": true,
       "is_active": true,
-      "sort_order": 6,
+      "sort_order": 7,
       "seo_title": "Cycle boats",
       "seo_description": "Cycle boats designed and supplied by ASCOM for the Tourism Development Corporation of Punjab.",
       "division_slug": "manufacturing",
@@ -2072,7 +2114,7 @@
       "cover_image": "/media/projects/sundar-prefabricated-site/01.jpg",
       "is_featured": true,
       "is_active": true,
-      "sort_order": 7,
+      "sort_order": 8,
       "seo_title": "Prefabricated site at Sundar",
       "seo_description": "Prefabricated construction site at Sundar Industrial Estate, by ASCOM.",
       "division_slug": "construction",
@@ -2119,7 +2161,7 @@
       "cover_image": "/media/projects/wildlife-vehicle-back-body/01.jpg",
       "is_featured": true,
       "is_active": true,
-      "sort_order": 8,
+      "sort_order": 9,
       "seo_title": "Wildlife ranger vehicle back body",
       "seo_description": "Vehicle back body manufactured by ASCOM for Wildlife Rangers.",
       "division_slug": "vehicle-customisation",
@@ -2166,7 +2208,7 @@
       "cover_image": "/media/projects/wildlife-vehicle-branding/01.jpg",
       "is_featured": true,
       "is_active": true,
-      "sort_order": 9,
+      "sort_order": 10,
       "seo_title": "Wildlife ranger vehicle branding",
       "seo_description": "Vehicle painting and branding for Wildlife Rangers, by ASCOM.",
       "division_slug": "creative-solutions",
@@ -2202,60 +2244,36 @@
         },
         {
           "id": "wildlife-vehicle-branding-5",
-          "url": "/media/projects/wildlife-vehicle-branding/05.jpg",
-          "alt": "Wildlife Rangers pickups lined up nose to tail, two carrying the orange bonnet lettering.",
-          "is_company_photo": true
-        },
-        {
-          "id": "wildlife-vehicle-branding-6",
           "url": "/media/projects/wildlife-vehicle-branding/06.jpg",
           "alt": "Long line of olive green Wildlife Rangers pickups parked in a compound.",
           "is_company_photo": true
         },
         {
-          "id": "wildlife-vehicle-branding-7",
+          "id": "wildlife-vehicle-branding-6",
           "url": "/media/projects/wildlife-vehicle-branding/07.jpg",
           "alt": "Wildlife Rangers pickups in a long row along a park road, with a further row on the opposite side.",
           "is_company_photo": true
         },
         {
-          "id": "wildlife-vehicle-branding-8",
-          "url": "/media/projects/wildlife-vehicle-branding/08.jpg",
-          "alt": "Row of olive green Wildlife Rangers pickups, the nearest with its front end toward the camera.",
-          "is_company_photo": true
-        },
-        {
-          "id": "wildlife-vehicle-branding-9",
+          "id": "wildlife-vehicle-branding-7",
           "url": "/media/projects/wildlife-vehicle-branding/09.jpg",
           "alt": "Rear of a Wildlife Rangers pickup: the branded tailgate carries the helpline number 1107, p.wpl.gop.pk and the social handles beside the open, glazed canopy.",
           "is_company_photo": true
         },
         {
-          "id": "wildlife-vehicle-branding-10",
-          "url": "/media/projects/wildlife-vehicle-branding/10.jpg",
-          "alt": "Honda 125 dispatch motorcycles in Wildlife Rangers green, with the helpline number 1107 on the fuel tank.",
-          "is_company_photo": true
-        },
-        {
-          "id": "wildlife-vehicle-branding-11",
+          "id": "wildlife-vehicle-branding-8",
           "url": "/media/projects/wildlife-vehicle-branding/11.jpg",
           "alt": "Rows of Wildlife Rangers dispatch motorcycles parked beside a workshop, seats still under protective wrap.",
           "is_company_photo": true
         },
         {
-          "id": "wildlife-vehicle-branding-12",
-          "url": "/media/projects/wildlife-vehicle-branding/12.jpg",
-          "alt": "Row of Wildlife Rangers motorcycles, showing the wrapped seats and the Wildlife Helpline 1107 tank decals.",
-          "is_company_photo": true
-        },
-        {
-          "id": "wildlife-vehicle-branding-13",
+          "id": "wildlife-vehicle-branding-9",
           "url": "/media/projects/wildlife-vehicle-branding/13.jpg",
           "alt": "Seats of the Wildlife Rangers pickup's canopy, still in protective wrap.",
           "is_company_photo": true
         },
         {
-          "id": "wildlife-vehicle-branding-14",
+          "id": "wildlife-vehicle-branding-10",
           "url": "/media/projects/wildlife-vehicle-branding/14.jpg",
           "alt": "Inside the branded canopy on the Wildlife Rangers pickup, with the bench seats either side and the glazed rear window.",
           "is_company_photo": true
@@ -2273,7 +2291,7 @@
       "cover_image": "/media/projects/7d-cinema/01.jpg",
       "is_featured": true,
       "is_active": true,
-      "sort_order": 10,
+      "sort_order": 11,
       "seo_title": "7D Cinema",
       "seo_description": "ASCOM 7D Cinema project: FL iron frame with flex install, 3D golden lettering, wooden work and grass installation.",
       "division_slug": "creative-solutions",
@@ -2326,7 +2344,7 @@
       "cover_image": "/media/projects/wildlife-hospital-safari-zoo-branding/01.jpg",
       "is_featured": true,
       "is_active": true,
-      "sort_order": 11,
+      "sort_order": 12,
       "seo_title": "Wildlife Hospital Safari Zoo branding",
       "seo_description": "Signage and branding for Wildlife Hospital at Safari Zoo, by ASCOM International.",
       "division_slug": "creative-solutions",
@@ -2391,7 +2409,7 @@
       "cover_image": "/media/projects/seed-corporation/02.jpg",
       "is_featured": true,
       "is_active": true,
-      "sort_order": 12,
+      "sort_order": 13,
       "seo_title": "Seed Corporation signage",
       "seo_description": "Signage, wayfinding and facility branding for Punjab Seed Corporation by ASCOM International.",
       "division_slug": "creative-solutions",
@@ -2462,7 +2480,7 @@
       "cover_image": "/media/projects/zameen-head-office-signage/01.jpg",
       "is_featured": false,
       "is_active": true,
-      "sort_order": 13,
+      "sort_order": 14,
       "seo_title": "Zameen.com head office signage",
       "seo_description": "Signage, billboards and outdoor advertising for Zameen.com, Zameen ARX and Zameen Developments, by ASCOM International.",
       "division_slug": "manufacturing",
